@@ -482,6 +482,40 @@ body.top-ver .version-footer{right:calc(max(0px,(100vw - 1760px)/2) + 218px);}
 [data-theme=light] .logo-thumb{border:1px solid var(--border);}
 [data-theme=light] .img-result{outline:1px solid var(--border);}
 [data-theme=light] :is(.shell,.mid) .extras .fold[open]>.fold-body,[data-theme=light] :is(.shell,.mid) .extras .hist-body.open{box-shadow:0 10px 36px rgba(40,35,20,.22);}
+/* reference strip, copy shortcut */
+.ref-sec{position:relative;margin:12px 0;}
+.ref-top{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;}
+.ref-top .sec{margin:0;white-space:nowrap;}.ref-n{font-size:11px;color:var(--text2);}
+.ref-top .hint{margin:0 0 0 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ref-row{display:flex;gap:6px;}
+#ref-groups-container{display:contents;}
+.ref-row>*,#ref-groups-container>.ref-group{flex:1 1 0;min-width:0;margin:0;}
+.ref-group{padding:6px 8px 8px;}
+.ref-group-head{align-items:center;margin-bottom:5px;}
+.ref-slots{gap:5px;flex-wrap:nowrap;}
+.ref-slot{width:auto;flex:0 1 var(--rf,60px);height:auto;aspect-ratio:1;min-width:0;}
+.ref-slot .sl{display:none;}
+.ref-add-btn{justify-content:center;min-height:var(--rf,60px);color:var(--text2);}
+#ref-groups-container:not(:empty)~.ref-add-btn.disabled{display:none;}
+.ref-type-opt:hover{background:var(--bg3);}
+.ref-group-type{font-size:11.5px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ref-group .ref-group-del{border:none;background:none;padding:0 2px;line-height:16px;min-height:0;}.ref-group .ref-group-del:hover{text-decoration:underline;}
+:is(.shell,.mid) .ref-group{padding:5px 8px 7px;}:is(.shell,.mid) .ref-group-head{margin-bottom:3px;}
+.shell #g-badge{gap:4px;}.shell #g-badge .pill{flex:0 0 auto;padding:6px 7px;font-size:11px;white-space:nowrap;}
+.app:not(.shell):not(.mid) .ref-top{flex-wrap:wrap;}.app:not(.shell):not(.mid) .ref-top .hint{margin:0;flex:1 0 100%;white-space:normal;}
+@media(hover:none){.ref-slot-del{opacity:1;}}
+:is(.shell,.mid) .ref-sec{margin:0 0 9px;}
+:is(.shell,.mid) .ref-type-picker{position:absolute;left:0;right:0;bottom:calc(100% + 4px);z-index:20;margin:0;border:1px solid var(--border2);border-radius:var(--radius);box-shadow:0 10px 36px rgba(0,0,0,.4);}
+[data-theme=light] :is(.shell,.mid) .ref-type-picker{box-shadow:0 10px 36px rgba(40,35,20,.22);}
+:is(.shell,.mid) .extras{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);}
+.mid{--rf:44px;}
+:is(.shell,.mid) .fold-wrap{display:contents;}
+:is(.shell,.mid) .fold-wrap>.fold{grid-column:2;grid-row:1;}
+:is(.shell,.mid) .extras .hist-section{grid-column:3;grid-row:1;}
+:is(.shell,.mid) .fold-wrap>.copy-btn{position:static;grid-column:2;grid-row:1;justify-self:end;align-self:start;margin:10px 9px 0 0;min-height:28px;z-index:1;}
+.fold-wrap>.copy-btn{background:var(--bg2);}
+:is(.shell,.mid) #d-prompt>summary{padding-right:74px;}
+.app:not(.shell):not(.mid) #d-prompt .sum{padding-right:70px;}
 </style>
 </head>
 <body>
@@ -662,10 +696,36 @@ body.top-ver .version-footer{right:calc(max(0px,(100vw - 1760px)/2) + 218px);}
       </button>
     </div>
     </div></div>
-    <p class="sec" style="margin-bottom:4px;">畫面概念 Scene Concept</p>
-    <p class="hint" style="margin-bottom:7px;" id="scene-hint">不填 → 依商品類型產生預設場景；填入 → 取代預設場景。可用中文，要出現在畫面上的字請用「」框起來</p>
-    <textarea class="fi" id="f-scene" rows="4" aria-label="畫面概念" aria-describedby="scene-hint" placeholder="e.g. AI 回答列出三個推薦，中間那格是空的，用紅色虛線框標示" oninput="bld()" style="resize:vertical;font-family:inherit;line-height:1.6;"></textarea>
+    <div class="ref-top sc-top"><span class="sec">畫面概念 Scene Concept</span><span class="hint" id="scene-hint" title="不填會依商品類型產生預設場景；填入後取代預設場景。可用中文">不填則用預設場景；圖上的字請用「」框起來</span></div>
+    <textarea class="fi" id="f-scene" rows="4" aria-label="畫面概念" aria-describedby="scene-hint" placeholder="e.g. AI 回答列出三個推薦，中間那格是空的，用紅色虛線框標示" oninput="bld()" style="resize:none;font-family:inherit;line-height:1.6;"></textarea>
     <div class="pills" id="g-scene" style="margin-top:7px;"></div>
+    <div class="ref-sec" id="ref-sec">
+      <div class="ref-top"><span class="sec">參考圖 Reference</span><span class="ref-n" id="ref-n">0/6</span><span class="hint" title="最多 2 種類型、每種 3 張。API 生圖會自動附上；手動模式需逐張複製貼上。建議使用 PNG 格式">有附圖的生成品質較穩定，建議 PNG</span></div>
+      <div class="ref-row"><div id="ref-groups-container"></div>
+      <button class="ref-add-btn" id="ref-add-btn" onclick="showRefPicker()" aria-haspopup="true" aria-controls="ref-type-picker">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span id="ref-add-txt"></span>
+      </button></div>
+    <div id="ref-type-picker" style="display:none">
+      <div class="ref-type-picker">
+        <div class="ref-type-section-title">主體類</div>
+        <div class="ref-type-grid">
+          <div class="ref-type-opt" id="rto-product" onclick="addRefGroup('product')">商品本體<div class="ref-type-sub">產品照</div></div>
+          <div class="ref-type-opt" id="rto-person" onclick="addRefGroup('person')">人物照片<div class="ref-type-sub">講師・人像</div></div>
+          <div class="ref-type-opt" id="rto-ui" onclick="addRefGroup('ui')">UI 介面<div class="ref-type-sub">截圖・Dashboard</div></div>
+        </div>
+        <div class="ref-type-divider"></div>
+        <div class="ref-type-section-title">輔助類</div>
+        <div class="ref-type-grid">
+          <div class="ref-type-opt" id="rto-style" onclick="addRefGroup('style')">風格參考<div class="ref-type-sub">氛圍・質感</div></div>
+          <div class="ref-type-opt" id="rto-layout" onclick="addRefGroup('layout')">構圖參考<div class="ref-type-sub">版面・視角</div></div>
+          <div class="ref-type-opt" id="rto-competitor" onclick="addRefGroup('competitor')">競品分析<div class="ref-type-sub">市場對標</div></div>
+        </div>
+        <button style="margin-top:6px;font-size:11px;color:var(--text3);background:transparent;border:none;cursor:pointer;padding:2px 0;" onclick="hideRefPicker()">取消</button>
+      </div>
+    </div>
+    <input type="file" id="rf-upload" accept="image/*,image/png,image/jpeg,image/webp" style="display:none" multiple onchange="handleRefUpload(this)">
+    </div>
     <div class="field-row"><span class="fl">主標題</span><input class="fi" id="fh" type="text" placeholder="e.g. 72小時鎖水" oninput="bld()"></div>
     <div class="field-row"><span class="fl">副標題</span><input class="fi" id="fs" type="text" placeholder="e.g. 皮膚科醫師推薦" oninput="bld()"></div>
     <div class="field-row" style="align-items:flex-start;gap:8px;">
@@ -704,38 +764,6 @@ body.top-ver .version-footer{right:calc(max(0px,(100vw - 1760px)/2) + 218px);}
     </div>
   </details>
   <div class="extras">
-  <!-- 3 Reference -->
-  <details class="card fold" id="d-ref">
-    <summary><span class="sb">4</span><span class="st">參考圖</span><span class="sum" id="sum-d-ref"></span></summary>
-    <div class="fold-body">
-    <p class="hint">上傳商品圖或視覺參考，最多 2 種類型、每種 3 張，共 6 張（API 生圖會自動附上；手動模式需逐張複製貼上）</p>
-    <p style="font-size:11px;color:var(--warn-text);background:rgba(214,158,46,0.08);border-left:2px solid #d69e2e;padding:6px 10px;border-radius:4px;margin-bottom:8px;">建議上傳參考圖，有附圖的生成品質明顯更穩定；建議使用 PNG 格式</p>
-    <div id="ref-groups-container"></div>
-    <button class="ref-add-btn" id="ref-add-btn" onclick="showRefPicker()">
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      新增參考類型
-    </button>
-    <div id="ref-type-picker" style="display:none">
-      <div class="ref-type-picker">
-        <div class="ref-type-section-title">主體類</div>
-        <div class="ref-type-grid">
-          <div class="ref-type-opt" id="rto-product" onclick="addRefGroup('product')">商品本體<div class="ref-type-sub">產品照</div></div>
-          <div class="ref-type-opt" id="rto-person" onclick="addRefGroup('person')">人物照片<div class="ref-type-sub">講師・人像</div></div>
-          <div class="ref-type-opt" id="rto-ui" onclick="addRefGroup('ui')">UI 介面<div class="ref-type-sub">截圖・Dashboard</div></div>
-        </div>
-        <div class="ref-type-divider"></div>
-        <div class="ref-type-section-title">輔助類</div>
-        <div class="ref-type-grid">
-          <div class="ref-type-opt" id="rto-style" onclick="addRefGroup('style')">風格參考<div class="ref-type-sub">氛圍・質感</div></div>
-          <div class="ref-type-opt" id="rto-layout" onclick="addRefGroup('layout')">構圖參考<div class="ref-type-sub">版面・視角</div></div>
-          <div class="ref-type-opt" id="rto-competitor" onclick="addRefGroup('competitor')">競品分析<div class="ref-type-sub">市場對標</div></div>
-        </div>
-        <button style="margin-top:6px;font-size:11px;color:var(--text3);background:transparent;border:none;cursor:pointer;padding:2px 0;" onclick="hideRefPicker()">取消</button>
-      </div>
-    </div>
-    <input type="file" id="rf-upload" accept="image/*,image/png,image/jpeg,image/webp" style="display:none" multiple onchange="handleRefUpload(this)">
-    </div>
-  </details>
   <!-- 4 Notes -->
   <details class="card fold" id="d-notes">
     <summary><span class="st">額外補充說明</span><span class="sum" id="sum-d-notes"></span></summary>
@@ -745,7 +773,7 @@ body.top-ver .version-footer{right:calc(max(0px,(100vw - 1760px)/2) + 218px);}
     </div>
   </details>
   <!-- 5 Strategy and prompt -->
-  <div class="fold-wrap" style="display:contents">
+  <div class="fold-wrap">
   <details class="card fold" id="d-prompt">
     <summary><span class="st">策略與 Prompt</span><span class="sum" id="sum-d-prompt"></span></summary>
     <div class="fold-body">
@@ -777,7 +805,7 @@ body.top-ver .version-footer{right:calc(max(0px,(100vw - 1760px)/2) + 218px);}
     </div>
     </div>
   </details>
-
+  <button class="copy-btn" id="cpq" onclick="cpAll()" aria-label="複製完整 Prompt" title="複製完整 Prompt">複製</button>
   </div>
   <div class="hist-section">
     <button class="hist-toggle" onclick="toggleHist(this)">
@@ -811,7 +839,7 @@ body.top-ver .version-footer{right:calc(max(0px,(100vw - 1760px)/2) + 218px);}
   <!-- Preview and generate -->
   <div class="col-r">
   <div class="api-section">
-    <div class="sh r-head"><span class="sb">5</span><span class="st">預覽與生成</span></div>
+    <div class="sh r-head"><span class="sb">4</span><span class="st">預覽與生成</span></div>
     <div class="r-scroll">
     <div class="ratio-grid" id="ratio-grid">
       <button class="ratio-btn on" data-r="1:1" data-ar="1:1"><span class="r-main">1 : 1</span><span class="r-sub">Shopee 主圖、IG 貼文、FB 廣告</span></button>
@@ -1799,6 +1827,11 @@ function isMid(){return !isShell()&&window.innerWidth>=760;}
 function isWide(){return isShell()||isMid();}
 function isShell(){return window.innerWidth>=1120&&window.innerHeight>=600;}
 function fitSoon(){cancelAnimationFrame(fitT);fitT=requestAnimationFrame(fitLayout);}
+// 畫面概念：平常約 130 px，文字變多才長高
+function sceneNeed(){
+  var ta=el('f-scene'),o=ta.style.height;ta.style.height='0px';
+  var n=ta.scrollHeight+4;ta.style.height=o;return Math.max(130,Math.min(300,n));
+}
 function fitLayout(){
   var app=document.querySelector('.app'),on=isShell();
   var mode=on?'shell':isMid()?'mid':'single';
@@ -1811,7 +1844,7 @@ function fitLayout(){
     }
     wasShell=mode;draw();
   }
-  if(mode==='single')return;
+  if(mode==='single'){if(el('d-content').open)el('f-scene').style.height=sceneNeed()+'px';return;}
   setTimeout(sizePanels,0);
   var set=function(v,x){app.style.setProperty(v,Math.round(x)+'px');};
   var lim=function(x,a,b){return Math.max(a,Math.min(b,x));};
@@ -1828,15 +1861,17 @@ function fitLayout(){
   // 中欄：畫面概念的輸入框
   var l=document.querySelector('.col-l'),c=el('d-content'),ta=el('f-scene');
   if(c.open){
-    ta.style.height='60px';
+    var want=sceneNeed();
+    ta.style.height='60px';set('--rf',44);
     var spare=l.clientHeight-H(document.querySelector('.extras'))-8-c.scrollHeight-2;
-    ta.style.height=lim(60+spare,60,300)+'px';
+    var hs=lim(60+spare,document.activeElement===ta?want:60,want);ta.style.height=hs+'px';
+    set('--rf',lim(44+spare-(hs-60),44,84));
   }
   }
   // 較窄視窗：輸入框也跟著視窗高度縮放
   if(!on&&el('d-content').open){
-    el('f-scene').style.height='60px';
-    el('f-scene').style.height=lim(60+window.innerHeight-12-document.querySelector('.extras').getBoundingClientRect().bottom-window.scrollY,60,200)+'px';
+    var need=sceneNeed();el('f-scene').style.height='60px';
+    el('f-scene').style.height=lim(60+window.innerHeight-12-document.querySelector('.extras').getBoundingClientRect().bottom-window.scrollY,60,need)+'px';
   }
   // 右欄：預覽圖
   var s=document.querySelector('.r-scroll'),res=stage==='result',v=res?'--rs':'--mk',lo=res?170:110,hi=res?900:340;
@@ -1852,6 +1887,7 @@ function sizePanels(){
   var x=document.querySelector('.extras');x.style.setProperty('--pan',Math.max(220,x.getBoundingClientRect().top-20)+'px');
 }
 function closePanels(except){
+  if(except!=='ref')hideRefPicker();
   document.querySelectorAll('.extras details[open]').forEach(function(d){if(d!==except)d.open=false;});
   if(except!=='hist'&&el('hist-body').classList.contains('open'))document.querySelector('.hist-toggle').click();
 }
@@ -1862,13 +1898,15 @@ function onKeyFilled(){
   if(isWide()&&el('api-key').value.trim().length>=20&&s.scrollHeight>s.clientHeight+4){el('d-gen').open=false;s.scrollTop=0;}
 }
 function initFit(){
+  el('f-scene').addEventListener('focus',fitSoon); // 矮視窗點進輸入框時展開全文
+
   paintThemeBtn();
   el('api-key').addEventListener('change',onKeyFilled);
   window.addEventListener('resize',fitSoon);
   document.querySelectorAll('.extras details').forEach(function(d){d.addEventListener('toggle',function(){sizePanels();if(d.open&&isWide())closePanels(d);});});
   document.querySelector('.hist-toggle').addEventListener('click',function(){sizePanels();if(isWide())closePanels('hist');});
   // 點面板外或按 Esc 關閉
-  document.addEventListener('pointerdown',function(e){if(isWide()&&!e.target.closest('.extras'))closePanels();});
+  document.addEventListener('pointerdown',function(e){if(isWide()&&!e.target.closest('.extras')&&!e.target.closest('#ref-type-picker'))closePanels();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isWide()&&!el('zoom').open)closePanels();});
   STEPS.concat(['d-gen','d-logo']).forEach(function(id){el(id).addEventListener('toggle',function(){
     if(!isShell()&&el(id).open&&STEPS.indexOf(id)>-1)STEPS.forEach(function(o){if(o!==id)el(o).open=false;});
@@ -1915,10 +1953,10 @@ function updateSummaries(){
   var put=function(id,a){el('sum-'+id).textContent=a.filter(Boolean).join(' · ');};
   el('b2b-hint').style.display=selAudience==='b2b'&&dot.x>=0.4?'block':'none'; // 已是理性定位就不必提醒
   put('d-brand',[el('blabel').textContent,on('g-audience').split(' ')[0],on('g-goal').split(' ')[0],on('g-em')]);
-  put('d-content',[el('fh').value.trim()||'尚未填寫主標題']);
+  var rn=refList().length;
+  put('d-content',[el('fh').value.trim()||'尚未填寫主標題',rn?'參考圖 '+rn+' 張':'']);
+  el('ref-n').textContent=rn+'/6';el('ref-add-txt').textContent=refGroups.length?'再加一種類型':'加入參考圖（商品、人物、UI、風格…）';
   put('d-visual',[zh(on('g-light')),primaryColor?primaryColor.toUpperCase():'品牌色未指定',Object.keys(auxColors).length?'輔助色 '+Object.keys(auxColors).length:'',zh(on('pos-grid')),'潔淨 Level '+selLv]);
-  var rf=refGroups.map(function(g,gi){var n=0;for(var i=0;i<3;i++)if(refData[gi+'-'+i])n++;return g.label+' '+n+' 張';});
-  put('d-ref',rf.length?rf:['尚未加入']);
   put('d-notes',[el('f-extra').value.trim()||'未填寫']);
   put('d-prompt',['需要時展開']);
   var m=getModel(),p=m.price[el('api-size').value];
@@ -2566,6 +2604,7 @@ document.querySelectorAll('#ref-types .rtp').forEach(function(b){
 
 function showRefPicker(){
   if(refGroups.length>=2)return;
+  if(isWide())closePanels('ref');
   document.getElementById('ref-type-picker').style.display='block';
   document.getElementById('ref-add-btn').className='ref-add-btn disabled';
 }
@@ -2621,7 +2660,7 @@ function renderRefGroups(){
       var filled=refData[key]!=null;
       slotsHtml+='<div class="ref-slot'+(filled?' filled':'')+'" id="rslot-'+gi+'-'+si+'" onclick="trigRefSlot('+gi+','+si+')">';
       if(filled){
-        slotsHtml+='<img src="'+refData[key]+'">';
+        slotsHtml+='<img src="'+refData[key]+'" alt="'+g.label+' '+(si+1)+'">';
         slotsHtml+='<div class="ref-slot-del" onclick="event.stopPropagation();clearRefSlot('+gi+','+si+')">✕</div>';
       }else{
         slotsHtml+='<div class="plus">+</div><span class="sl">上傳</span>';
@@ -2629,7 +2668,7 @@ function renderRefGroups(){
       slotsHtml+='</div>';
     }
     slotsHtml+='</div>';
-    div.innerHTML='<div class="ref-group-head"><div><div class="ref-group-type">'+g.label+'</div><div class="ref-group-desc">'+g.desc+'</div></div><button class="ref-group-del" onclick="removeRefGroup('+gi+')">移除</button></div>'+slotsHtml;
+    div.innerHTML='<div class="ref-group-head"><div class="ref-group-type" title="'+g.desc+'">'+g.label+'</div><button class="ref-group-del" aria-label="移除'+g.label+'" onclick="removeRefGroup('+gi+')">移除</button></div>'+slotsHtml;
     c.appendChild(div);
   });
   if(refGroups.length>=2)document.getElementById('ref-add-btn').className='ref-add-btn disabled';
@@ -2643,15 +2682,26 @@ function trigRefSlot(gi,si){
 }
 function handleRefUpload(inp){
   if(!inp.files||inp.files.length===0)return;
-  var gi=_refUploadTarget.gi,si=_refUploadTarget.si;
-  var reader=new FileReader();
-  reader.onload=function(e){
-    refData[gi+'-'+si]=e.target.result;
-    renderRefGroups();
-    bld();
-  };
-  reader.readAsDataURL(inp.files[0]);
-  inp.value='';
+  var g=refGroups[_refUploadTarget.gi],si=_refUploadTarget.si;
+  var all=Array.prototype.slice.call(inp.files);inp.value='';
+  if(!g)return;
+  var imgs=all.filter(function(f){return f.type.indexOf('image/')===0;}),free=[];
+  // 從點選的格子開始，依序填入同類型的空格
+  for(var k=0;k<3;k++){var s=(si+k)%3;if(refData[_refUploadTarget.gi+'-'+s]==null)free.push(s);}
+  var use=imgs.slice(0,free.length),bad=0;
+  Promise.all(use.map(function(f){return new Promise(function(ok){
+    var r=new FileReader();r.onload=function(){ok(r.result);};r.onerror=function(){bad++;ok(null);};r.readAsDataURL(f);
+  });})).then(function(list){
+    var gi=refGroups.indexOf(g);if(gi<0)return; // 讀取期間已移除這個類型
+    list.forEach(function(d,i){if(d)refData[gi+'-'+free[i]]=d;});
+    renderRefGroups();bld();
+    var added=use.length-bad,over=imgs.length-use.length,other=all.length-imgs.length,msg=[];
+    if(over)msg.push('每種類型最多 3 張，有 '+over+' 張未加入');
+    if(other)msg.push(other+' 個檔案不是圖片，未加入');
+    if(bad)msg.push(bad+' 張讀取失敗');
+    if(msg.length)setStatus('已加入 '+added+' 張參考圖；'+msg.join('；'),'error');
+    else if(added)setStatus('已加入 '+added+' 張參考圖','success');
+  });
 }
 function clearRefSlot(gi,si){
   delete refData[gi+'-'+si];
@@ -2994,10 +3044,10 @@ function buildFullPrompt(){
 
 function cpAll(){
   manualSnap=takeSnapshot({mode:'manual',service:getFree().name,prompt:buildFullPrompt()});
-  navigator.clipboard.writeText(buildFullPrompt()).then(function(){
-    var btn=document.getElementById('cpb');btn.textContent='已複製 ✓';
-    setTimeout(function(){btn.innerHTML='<svg width="11" height="11" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M11 5V3a2 2 0 00-2-2H3a2 2 0 002 2h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> 複製完整 Prompt';},1800);
-  });
+  copyText(buildFullPrompt()).then(function(){
+    var btn=document.getElementById('cpb');btn.textContent='已複製 ✓';el('cpq').textContent='已複製 ✓';
+    setTimeout(function(){el('cpq').textContent='複製';btn.innerHTML='<svg width="11" height="11" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M11 5V3a2 2 0 00-2-2H3a2 2 0 002 2h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> 複製完整 Prompt';},1800);
+  },function(){setStatus('無法自動複製，請展開「策略與 Prompt」手動選取','error');});
 }
 
 initGen();initFit();
