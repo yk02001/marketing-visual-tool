@@ -256,6 +256,9 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
 .g-ref.done{color:#5aae7c;border-color:#5aae7c;}
 .g-link{font-size:11px;color:var(--text2);background:none;border:none;padding:0;margin-top:8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:inherit;}
 .g-ref:focus-visible,.g-link:focus-visible{outline:2px solid var(--text);outline-offset:2px;}
+/* 已合成 Logo 的成品蓋在最上層，右鍵複製、另存或拖曳都會拿到含 Logo 的圖 */
+.img-result #result-final{position:absolute;inset:0;width:100%;height:100%;display:none;}
+.img-result .gd{z-index:2;}
 /* p9: generation modes */
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px;}
 .mode-btn{border:1px solid var(--border2);border-radius:var(--radius-sm);padding:11px 12px;cursor:pointer;background:transparent;text-align:left;display:flex;flex-direction:column;gap:4px;font-family:inherit;}
@@ -684,8 +687,9 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
     <div class="pills" id="stage-tabs" style="display:none;margin-top:10px;">
       <button class="pill" data-v="mock" onclick="setStage('mock')">版面預覽</button><button class="pill" data-v="result" onclick="setStage('result')">生成成品</button>
     </div>
-    <div class="img-result" id="img-result"><img id="result-img" src="" alt="生成圖片" onload="layoutLogo()"><img id="logo-layer" alt=""><span class="gd gd-x"><b></b></span><span class="gd gd-y"><b></b></span></div>
+    <div class="img-result" id="img-result"><img id="result-img" src="" alt="生成圖片" onload="layoutLogo()"><img id="logo-layer" alt=""><img id="result-final" alt="生成圖片（含 Logo）"><span class="gd gd-x"><b></b></span><span class="gd gd-y"><b></b></span></div>
     <button class="g-second" id="crop-btn" style="display:none" onclick="toggleCrop()"></button>
+    <button class="g-second" id="copy-img-btn" style="display:none;margin-top:10px;" onclick="copyResult()">複製圖片</button>
     <button class="download-btn" id="dl-btn" onclick="downloadImg()">
       <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="12" width="12" height="2" rx="1" fill="currentColor"/></svg>
       下載圖片
@@ -1359,6 +1363,7 @@ function setStage(v){
   el('img-result').classList.toggle('show',r);
   el('img-placeholder').style.display=r?'none':'block';
   el('dl-btn').classList.toggle('show',r);
+  el('copy-img-btn').style.display=r?'block':'none';
   el('crop-btn').style.display=r&&resultImg.cropped?'block':'none';
   layoutLogo();
 }
@@ -1425,13 +1430,37 @@ function mockHit(){
   var hit=['mk-h','mk-s','mk-cta'].some(function(id){var b=el(id).getBoundingClientRect();return b.width&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;});
   return hit?'以常見版面估計，Logo 可能壓到文字，建議縮小或換角落。':'';
 }
-function layoutLogo(){
+// 目前成品：有 Logo 就回傳合成後的圖
+function finalSrc(){return logoActive()?composeFinal():resultImg.shown;}
+var finalT=0,finalSeq=0,finalUrl='';
+function refreshFinal(delay){
+  var f=el('result-final'),seq=++finalSeq;
+  f.style.display='none';clearTimeout(finalT);
+  if(stage!=='result'||!logoActive()||!el('result-img').naturalWidth)return;
+  finalT=setTimeout(function(){
+    try{
+      finalCanvas().toBlob(function(b){
+        if(!b||seq!==finalSeq)return;
+        var url=URL.createObjectURL(b),old=finalUrl;
+        f.onload=function(){if(seq===finalSeq)f.style.display='block';if(old)URL.revokeObjectURL(old);};
+        finalUrl=url;f.src=url;
+      },'image/png');
+    }catch(e){}
+  },delay||0);
+}
+function copyResult(){
+  var src;try{src=finalSrc();}catch(e){setStatus('Logo 合成失敗，請改用下載','error');return;}
+  copyImage(src).then(function(){setStatus(logoActive()?'已複製圖片（含 Logo）':'已複製圖片','success');},
+    function(){setStatus('這個瀏覽器無法複製圖片，請改用下載','error');});
+}
+function layoutLogo(delay){
   updateMock();
   var im=el('result-img'),W=im.naturalWidth,H=im.naturalHeight,on=logoActive(),note='';
   if(stage==='mock'){if(on)note=mockHit();}
   else if(!on||!W)el('logo-layer').style.display='none';
   else note=logoCheck(im,placeLogo(el('img-result'),el('logo-layer'),W,H).b);
   el('logo-note').textContent=logo.data?[logo.warn,note].filter(Boolean).join(' '):'';
+  refreshFinal(delay);
 }
 var adjT=0;
 function flashGuides(){
@@ -1468,7 +1497,7 @@ function logoCheck(im,b){
 }
 function onLogoChange(){
   logo.size=+el('logo-size').value;logo.margin=+el('logo-margin').value;logo.on=el('logo-on').checked;
-  paintLogoUI();layoutLogo();flashGuides();saveLogo();
+  paintLogoUI();layoutLogo(200);flashGuides();saveLogo();
 }
 function saveLogo(){
   try{
@@ -1548,12 +1577,13 @@ function logoOpaque(img){
 }
 function removeLogo(){logo={data:'',pos:'top-left',size:24,margin:6,on:true};logoImg=null;saveLogo();paintLogoUI();layoutLogo();bld();}
 // 合成成品：底圖維持原尺寸，Logo 直接由原始檔繪製
-function composeFinal(){
+function composeFinal(){return finalCanvas().toDataURL('image/png');}
+function finalCanvas(){
   var im=el('result-img'),W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');
   c.width=W;c.height=H;var x=c.getContext('2d');x.imageSmoothingQuality='high';
   x.drawImage(im,0,0);
   var b=logoBox(W,H);x.drawImage(logoImg,b.x,b.y,b.w,b.h);
-  return c.toDataURL('image/png');
+  return c;
 }
 // Prompt 的留白角落跟著 Logo 位置走；徽章避開 Logo
 function logoZone(txt){
