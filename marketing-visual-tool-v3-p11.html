@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marketing Visual Generator</title>
+<script>try{if(localStorage.getItem('mvg_theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
 <style>
 :root{
   --bg:#0f0f0f;--bg2:#1a1a1a;--bg3:#242424;
@@ -324,38 +325,181 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
 .r-foot .gen-status{margin:0 0 7px;}
 .r-foot .conflict-box{margin:0 0 8px;max-height:112px;overflow-y:auto;}
 .api-section{margin:0;}
-@media(min-width:1000px){
-  .app{--ph:clamp(230px,calc(100vh - 430px),560px);padding-top:14px;padding-bottom:30px;}
-  .app-header{margin-bottom:10px;position:relative;z-index:6;}
-  .app-title{font-size:16px;}.app-sub{display:inline;margin:0 0 0 10px;}.app-header>div{display:flex;align-items:baseline;}
-  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,480px);gap:14px;align-items:start;}
-  .brand-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;}
-  .brandbar:not([open]){position:sticky;top:8px;z-index:5;box-shadow:0 -10px 0 8px var(--bg);}
-  .col-r{position:sticky;top:62px;}
-  .api-section{display:flex;flex-direction:column;max-height:calc(100vh - 124px);padding:14px 0 0;}
-  .r-scroll{overflow-y:auto;padding:0 18px 14px;flex:1 1 auto;min-height:0;}
-  .r-foot{flex-shrink:0;border-top:0.5px solid var(--border);padding:12px 18px 14px;}
-}
 @media(max-width:480px){
   .ptype-grid{grid-template-columns:1fr 1fr;}
   .ratio-grid{grid-template-columns:repeat(3,1fr);}
 }
+/* p11 v2: everything in view */
+:root{color-scheme:dark;}
+*{scrollbar-width:thin;scrollbar-color:var(--border2) transparent;}
+.opt{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:8px 0;border-top:0.5px solid var(--border);align-items:start;}
+.opt-l{font-size:12px;color:var(--text2);line-height:26px;}
+.opt .pills,.opt .audience-toggle,.opt .goal-grid,.opt .pos-grid,.opt .level-grid{margin:0;}
+.opt .pill{padding:6px 10px;}
+.aud-sub,.goal-sub,.lv-desc,.lv-tags,.lv-num{display:none;}
+.aud-btn,.goal-btn,.level-btn{text-align:center;align-items:center;justify-content:center;padding:7px 4px;min-height:28px;}
+.aud-btn.on,.goal-btn.on{border-width:1px;}
+.goal-grid{grid-template-columns:repeat(4,1fr);}
+.goal-main{line-height:1.25;font-size:11.5px;}
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);}
+.lv-header{margin:0;justify-content:center;}.lv-title{font-size:11.5px;}
+.pos-btn{flex-direction:row;justify-content:center;padding:5px 4px;gap:7px;}
+.pos-icon{width:24px;height:16px;}.pos-dot{width:6px;height:6px;}
+.color-section{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;}
+.color-section>#aux-rows:empty{display:none;}.color-section>#aux-rows{flex-basis:100%;}
+.color-section .color-label{width:auto;}.color-section .color-swatch,.color-section .color-swatch-wrap{width:26px;height:26px;}
+.color-section .suggest-row{margin:0;}
+#kw-em:empty{display:none;}
+.opt .light-hint{margin:7px 0 0;}
+#d-visual .adv-toggle{border-top:0.5px solid var(--border);padding-top:9px;color:var(--text2);}
+#d-visual .adv-section{margin-top:8px;}
+.quad{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:center;padding-bottom:10px;}
+.quad .result-row{margin:0;grid-column:2;align-self:end;}.quad .kw-row{grid-column:2;align-self:start;margin:0;}
+.quad .q-outer{grid-row:1 / 3;margin:0;max-width:210px;}
+#d-brand>.fold-body,#d-visual>.fold-body{padding-top:8px;}
+.app{--ph:300px;}
+.img-result{--ph:520px;}
+.ratio-grid{grid-template-columns:repeat(6,1fr);}
+.out-row{grid-template-columns:repeat(3,1fr);}
+.out-row .g-second,.out-row .download-btn{padding:8px 2px;}
+#zoom{margin:auto;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg2);padding:14px;max-width:94vw;}
+#zoom::backdrop{background:rgba(0,0,0,.78);}
+#zoom img{display:block;max-width:90vw;max-height:calc(94vh - 80px);border-radius:6px;}
+#zoom .g-second{margin-top:10px;}
+@media(min-width:760px){
+  .app{padding:14px 20px 30px;}
+  .app-header{margin-bottom:10px;}
+  .app-title{font-size:16px;}.app-sub{display:inline;margin:0 0 0 10px;}.app-header>div{display:flex;align-items:baseline;}
+}
+@media(max-width:480px){
+  .goal-grid{grid-template-columns:1fr 1fr;}
+  .quad{grid-template-columns:1fr;justify-items:center;}.quad .q-outer{grid-row:auto;}.quad .result-row,.quad .kw-row{grid-column:1;}
+}
+.r-head{margin:0 0 10px;}
+.shell .r-head{padding:0 16px;}
+.shell .api-section{display:flex;flex-direction:column;}.shell .r-scroll{overflow-y:auto;padding:0 16px 8px;flex:1 1 auto;min-height:0;}.shell .r-foot{flex-shrink:0;border-top:0.5px solid var(--border);}
+/* p11 v4: fit the window */
+.fold-body>.copy-btn{margin-bottom:8px;}
+#d-prompt .sum{padding-right:0;}
+.opt-first{border-top:none;padding-top:0;}
+.opt .ptype-grid{margin:0;}
+.opt .ptype-btn{padding:7px 2px;min-height:28px;justify-content:center;}
+.opt .ptype-main{font-size:11.5px;}
+.app{--q:210px;--mk:280px;--rs:520px;}
+.quad{grid-template-columns:var(--q) minmax(0,1fr);}.quad .q-outer{max-width:var(--q);}
+.app{--ph:var(--mk);}.img-result{--ph:var(--rs);}
+.app.shell{max-width:1760px;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px 16px;--ph:var(--mk);}
+.shell .img-result{--ph:var(--rs);}
+.shell .app-header{flex-shrink:0;margin-bottom:9px;}
+.shell .cols{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr) clamp(300px,25vw,400px);grid-template-rows:minmax(0,1fr);gap:10px;align-items:stretch;}
+.shell .col-b,.shell .col-l,.shell .col-r{grid-row:1;position:static;min-height:0;overflow-y:auto;}
+.shell .col-b{grid-column:1;}.shell .col-l{grid-column:2;overflow:visible;display:flex;flex-direction:column;}.shell .col-r{grid-column:3;}
+.shell .col-l>.fold{flex:0 1 auto;min-height:0;overflow-y:auto;}
+.shell .api-section{height:100%;max-height:none;}
+.shell .card.fold{margin-bottom:8px;padding:9px 14px;}
+.shell .col-b>.fold:last-child{margin-bottom:0;}
+.shell .fold-body{padding-top:6px;}
+.shell .opt{padding:var(--rp,6px) 0;}
+.shell .pills .pill{padding:6px 9px;}
+.shell .opt .pills{flex-wrap:nowrap;}.shell .opt .pill{flex:1 1 auto;padding:6px 3px;white-space:nowrap;font-size:11.5px;}
+.shell .goal-main{white-space:nowrap;font-size:11px;}
+.shell #d-visual .adv-section .pills{flex-wrap:wrap;}
+.shell .quad{padding-bottom:6px;}
+.shell .color-section .color-label,.shell .suggest-label{display:none;}
+.shell .color-section{gap:6px 9px;}.shell .color-section .color-hex{width:78px;}
+.shell #f-scene{resize:none!important;min-height:0;}
+.shell #g-scene{margin:6px 0 8px!important;}
+.shell .field-row{margin-bottom:6px;}
+.shell .prod-in{flex-direction:row!important;align-items:center;gap:10px!important;}
+.shell .prod-in label{white-space:nowrap;}
+.shell #d-content .divider{margin:7px 0;}
+.shell #d-content .acc-hint{display:none;}
+.shell #accent-color-row{margin-top:0!important;}.shell #g-badge{margin-bottom:6px;}
+.shell #accent-color-row .color-swatch,.shell #accent-color-row .color-swatch-wrap{width:26px;height:26px;}
+:is(.shell,.mid) .extras{position:relative;flex-shrink:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+:is(.shell,.mid) .extras>*,:is(.shell,.mid) .extras .fold{margin:0;}
+:is(.shell,.mid) .extras .fold,:is(.shell,.mid) .extras .hist-section{padding:0;border-radius:var(--radius-sm);}
+:is(.shell,.mid) .extras summary,:is(.shell,.mid) .extras .hist-toggle{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:7px 10px;height:48px;}
+:is(.shell,.mid) .extras summary::after,:is(.shell,.mid) .extras .sb,:is(.shell,.mid) .extras .hist-toggle-arrow,:is(.shell,.mid) .extras .hist-toggle svg{display:none;}
+:is(.shell,.mid) .extras .st,:is(.shell,.mid) .extras .hist-toggle-label{font-size:12px;color:var(--text);}
+:is(.shell,.mid) .extras .sum{font-size:11px;width:100%;flex:none;}
+:is(.shell,.mid) .extras :is(.st,.hist-toggle-label){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block;}
+.mid .mode-sub{display:none;}.mid .mode-btn{padding:8px 6px;text-align:center;}.mid .mode-main{font-size:12px;}.mid #api-model-note{display:none;}
+.mid .api-section{height:calc(100vh - 72px);}.mid .card.fold{padding:9px 14px;margin-bottom:8px;}.mid{--ph:var(--mk);}.mid .img-result{--ph:var(--rs);}
+.mid .extras{margin-bottom:0;}.app.mid{padding-bottom:12px;}.mid .cols{grid-template-rows:auto 1fr;row-gap:0;}
+:is(.shell,.mid) .extras{align-items:start;}
+:is(.shell,.mid) .extras .fold[open],:is(.shell,.mid) .extras .hist-section:has(.hist-body.open){border-color:var(--text);}
+:is(.shell,.mid) .extras .fold[open]>.fold-body,:is(.shell,.mid) .extras .hist-body.open{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:20;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:14px;max-height:var(--pan,60vh);overflow-y:auto;box-shadow:0 10px 40px rgba(0,0,0,.6);}
+.shell .r-scroll{padding-bottom:8px;}
+.shell .sub{margin-top:8px;padding-top:8px;}
+.shell .mode-sub{display:none;}.shell .mode-btn{padding:8px 6px;text-align:center;}.shell .mode-main{font-size:12px;}
+.shell .mode-grid{margin-bottom:8px;}
+.shell .g-row{margin-bottom:6px;}.shell .g-field label{display:none;}.shell #custom-model-row label{display:block;}
+.shell #api-model-note{display:none;}
+.shell .api-note{margin:4px 0 0;font-size:11px;}.shell .api-label{margin-bottom:4px;}
+.shell .api-input-wrap{margin-bottom:0;}
+.shell .mock-cap{margin-top:5px;line-height:1.45;font-size:11px;}
+.shell .ratio-use{margin:3px 0 6px;}
+.shell #stage-tabs{margin-bottom:6px;}
+.shell .r-head{margin-bottom:8px;}
+.shell .r-foot{padding:9px 16px 11px;}
+.shell .r-foot .gen-status:empty{display:none;}
+.shell .api-section{padding:11px 0 0;}
+:is(.shell,.mid) .ratio-btn{padding:7px 0;}:is(.shell,.mid) .r-main{white-space:nowrap;font-size:12px;}
+.shell .ptype-main{white-space:nowrap;font-size:11px;}
+body.fit{min-height:0;overflow:hidden;}
+body.top-ver .version-footer{position:absolute;top:14px;right:calc(max(0px,(100vw - 1760px)/2) + 130px);margin:0;padding:0;}
+body.fit .cols{padding-bottom:0;}
+@media(min-width:760px) and (max-width:1119px){
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;align-items:start;}
+  .col-r{position:sticky;top:12px;grid-column:2;grid-row:1 / 3;}.col-l,.col-b{grid-column:1;}
+  .api-section{display:flex;flex-direction:column;max-height:calc(100vh - 72px);padding:14px 0 0;}
+  .r-head{padding:0 16px;}.r-scroll{overflow-y:auto;padding:0 16px 14px;flex:1 1 auto;min-height:0;}
+  .r-foot{flex-shrink:0;border-top:0.5px solid var(--border);padding:12px 16px 14px;}
+}
+/* theme */
+:root{--ok:#5aae7c;--err:#e05a5a;}
+.gen-status.success,.g-ref.done{color:var(--ok);}.g-ref.done{border-color:var(--ok);}.gen-status.error{color:var(--err);}
+.hd-acts{display:flex;gap:8px;flex-shrink:0;}
+.hd-acts .hd-btn{display:inline-flex;align-items:center;gap:6px;}
+.ic-moon{display:none;}
+body.top-ver .version-footer{right:calc(max(0px,(100vw - 1760px)/2) + 218px);}
+@media(min-width:760px) and (max-width:990px){.app-header .app-sub{display:none;}}
+@media(max-width:480px){#theme-txt{display:none;}.app-header .app-sub{display:none;}}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#efeee9;--bg2:#ffffff;--bg3:#f4f3ef;
+  --border:#dddad2;--border2:#bfbbb0;
+  --text:#1c1b19;--text2:#55524b;--text3:#6a675f;--accent:#1c1b19;
+  --warn-bg:#fff5dc;--warn-border:#e0bd6c;--warn-text:#7a5000;
+  --ok:#1d7443;--err:#bd2f2f;
+}
+[data-theme=light] .ic-sun{display:none;}[data-theme=light] .ic-moon{display:inline;}
+[data-theme=light] :is(.aud-btn.on .aud-sub,.goal-btn.on .goal-sub,.ratio-btn.on .r-sub,.ptype-btn.on .ptype-sub,.level-btn.on .lv-desc,.level-btn.on .lv-num,.mode-btn.on .mode-sub){color:rgba(255,255,255,.75);}
+[data-theme=light] .pos-icon{background:rgba(0,0,0,.08);}
+[data-theme=light] .pos-btn.on .pos-icon{background:rgba(255,255,255,.2);}
+[data-theme=light] .mock{border:1px solid var(--border);}
+[data-theme=light] .logo-thumb{border:1px solid var(--border);}
+[data-theme=light] .img-result{outline:1px solid var(--border);}
+[data-theme=light] :is(.shell,.mid) .extras .fold[open]>.fold-body,[data-theme=light] :is(.shell,.mid) .extras .hist-body.open{box-shadow:0 10px 36px rgba(40,35,20,.22);}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="app-header">
-    <div><div class="app-title">Marketing Visual Generator</div><div class="app-sub">填內容 → 看版面示意 → 生成圖片</div></div>
-    <button class="g-second hd-btn" onclick="document.getElementById('import-json').click()">匯入設定</button>
+    <div><div class="app-title">Marketing Visual Generator</div><div class="app-sub">定品牌 → 定風格 → 填內容 → 看示意 → 生成</div></div>
+    <div class="hd-acts">
+      <button class="g-second hd-btn" id="theme-btn" onclick="toggleTheme()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path class="ic-sun" d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9L13 13M13 3l-1.1 1.1M4.1 11.9L3 13M10.8 8a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0z"/><path class="ic-moon" d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span id="theme-txt"></span></button>
+      <button class="g-second hd-btn" onclick="document.getElementById('import-json').click()">匯入設定</button>
+    </div>
   </div>
 
-  <!-- Brand: always visible as one line -->
-  <details class="card brandbar fold" id="d-brand">
-    <summary><span class="st">品牌與策略</span><span class="sum" id="sum-d-brand"></span></summary>
+<div class="cols">
+  <div class="col-b">
+  <details class="card fold" id="d-brand">
+    <summary><span class="sb">1</span><span class="st">品牌與策略</span><span class="sum" id="sum-d-brand"></span></summary>
     <div class="fold-body">
-      <div class="brand-grid"><div>
-    <p class="sec">品牌定位 Positioning</p>
-    <p class="hint">在象限圖點選你的品牌座標</p>
+    <div class="quad">
     <div class="q-outer">
       <canvas id="qc" width="640" height="640"></canvas>
       <span class="ax" style="top:3px;left:50%;transform:translateX(-50%)">高端 Premium</span>
@@ -365,8 +509,8 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
     </div>
     <div class="result-row"><span style="font-size:11px;color:var(--text3)">定位：</span><span class="badge" id="blabel">Premium × 感性</span></div>
     <div class="kw-row" id="kw-brand"></div>
-      </div><div>
-    <p class="sec" style="margin-bottom:8px;">受眾類型 Audience</p>
+    </div>
+    <div class="opt"><span class="opt-l">受眾</span><div class="opt-b">
     <div class="audience-toggle" id="g-audience">
       <button class="aud-btn on" data-v="b2c">
         <span class="aud-main">B2C 消費者市場</span>
@@ -380,7 +524,8 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
     <div id="b2b-hint" style="display:none;margin-top:6px;padding:6px 10px;background:var(--bg3);border-radius:var(--radius-sm);border-left:2px solid var(--text2);">
       <span style="font-size:11px;color:var(--text2);">💡 B2B 受眾建議：將品牌象限座標往「理性」方向調整，視覺策略更符合企業決策者偏好。</span>
     </div>
-    <p class="sec">行銷目標 Goal</p>
+    </div></div>
+    <div class="opt"><span class="opt-l">目標</span><div class="opt-b">
     <div class="goal-grid" id="g-goal">
       <button class="goal-btn on" data-v="click">
         <span class="goal-main">點擊率 Click</span>
@@ -399,7 +544,8 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
         <span class="goal-sub">讓人看懂我在說什麼 · Explain</span>
       </button>
     </div>
-    <p class="sec">情緒定位 Emotion</p>
+    </div></div>
+    <div class="opt"><span class="opt-l">情緒</span><div class="opt-b">
     <div class="pills" id="g-em">
       <button class="pill" data-v="trust">Trust 信任</button>
       <button class="pill on" data-v="excitement">Excitement 興奮</button>
@@ -407,16 +553,96 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
       <button class="pill" data-v="calm">Calm 平靜</button>
     </div>
     <div class="kw-row" id="kw-em"></div>
-      </div></div>
+    </div></div>
     </div>
   </details>
-
-  <div class="cols">
+  <details class="card fold" id="d-visual">
+    <summary><span class="sb">2</span><span class="st">視覺語言</span><span class="sum" id="sum-d-visual"></span></summary>
+    <div class="fold-body">
+    <div class="opt"><span class="opt-l">光線</span><div class="opt-b">
+    <div class="pills" id="g-light">
+      <button class="pill on" data-v="soft">Soft 柔光</button>
+      <button class="pill" data-v="cinematic">Cinematic 電影感</button>
+      <button class="pill" data-v="studio">Studio 棚拍</button>
+      <button class="pill" data-v="natural">Natural 自然光</button>
+    </div>
+    <button class="light-hint" id="light-hint" style="display:none" onclick="applyLightHint()"></button>
+    </div></div>
+    <div class="opt"><span class="opt-l">色彩</span><div class="opt-b">
+    <div class="color-section">
+      <div class="color-row">
+        <span class="color-label">品牌色</span>
+        <div class="color-swatch-wrap"><div class="color-swatch" id="sw0" style="background:var(--bg3);border:1.5px dashed var(--border2)"></div><input class="color-input-hidden" type="color" id="cp0" value="#6B5CE7" oninput="onCP(0,this.value)"></div>
+        <input class="color-hex" id="hx0" type="text" value="" oninput="onHX(0,this.value)" maxlength="7" placeholder="不指定">
+        <button onclick="clearPC()" style="font-size:10px;padding:2px 6px;border:0.5px solid var(--border2);border-radius:4px;background:transparent;color:var(--text2);cursor:pointer;margin-left:4px;flex-shrink:0;">清除</button>
+      </div>
+      <div class="suggest-row" id="suggest-row">
+        <span class="suggest-label">色彩延伸參考：</span>
+        <div class="suggest-chip" id="sc0"></div>
+        <div class="suggest-chip" id="sc1"></div>
+        <span class="suggest-label" style="margin-left:2px;">← 點擊套用</span>
+      </div>
+      <div id="aux-rows"></div>
+      <button class="aux-add" id="aux-add-btn" onclick="addAux()">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        加入輔助色
+      </button>
+    </div>
+    </div></div>
+    <div class="opt"><span class="opt-l">主體位置</span><div class="opt-b">
+    <div class="pos-grid" id="pos-grid">
+      <button class="pos-btn" data-p="left" data-kw="REQUIRED: subject strictly on left third of frame, large negative space on right side for text, asymmetric composition">
+        <div class="pos-icon"><div class="pos-dot" style="left:16%"></div></div><span class="pos-label">左置 Left</span>
+      </button>
+      <button class="pos-btn on" data-p="center" data-kw="REQUIRED: subject centered in frame, symmetrical balanced composition, equal space on both sides">
+        <div class="pos-icon"><div class="pos-dot" style="left:50%;transform:translate(-50%,-50%)"></div></div><span class="pos-label">置中 Center</span>
+      </button>
+      <button class="pos-btn" data-p="right" data-kw="REQUIRED: subject strictly on right third of frame, large negative space on left side for text, asymmetric composition">
+        <div class="pos-icon"><div class="pos-dot" style="right:16%"></div></div><span class="pos-label">右置 Right</span>
+      </button>
+    </div>
+    </div></div>
+    <div class="opt"><span class="opt-l">潔淨等級</span><div class="opt-b">
+    <div class="level-grid" id="level-grid">
+      <button class="level-btn on" data-lv="1">
+        <div class="lv-header"><span class="lv-num">Level 1</span><span class="lv-title">Basic Clean</span></div>
+        <p class="lv-desc">少量限制，讓 AI 自由發揮</p>
+        <div class="lv-tags"><span class="lv-tag">no watermark</span><span class="lv-tag">no extra objects</span><span class="lv-tag">clean background</span></div>
+      </button>
+      <button class="level-btn" data-lv="2">
+        <div class="lv-header"><span class="lv-num">Level 2</span><span class="lv-title">Design Control</span></div>
+        <p class="lv-desc">設計穩定性規則，避免版面混亂</p>
+        <div class="lv-tags"><span class="lv-tag">no clutter</span><span class="lv-tag">no overlapping text</span><span class="lv-tag">no random typography</span><span class="lv-tag">consistent spacing</span></div>
+      </button>
+      <button class="level-btn" data-lv="3">
+        <div class="lv-header"><span class="lv-num">Level 3</span><span class="lv-title">Brand Safe</span></div>
+        <p class="lv-desc">商業級嚴格限制，避免錯圖翻車</p>
+        <div class="lv-tags"><span class="lv-tag">no style mixing</span><span class="lv-tag">no incorrect logo</span><span class="lv-tag">no irrelevant objects</span><span class="lv-tag">strict composition</span></div>
+      </button>
+    </div>
+    </div></div>
+    <button class="adv-toggle" onclick="toggleAdv()">
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none" id="adv-icon"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      進階設定
+    </button>
+    <div class="adv-section" id="adv-sec">
+      <p class="sec" style="margin-bottom:7px;margin-top:3px;">景深 Depth of Field</p>
+      <div class="pills" id="g-dof"><button class="pill on" data-v="">不指定</button><button class="pill" data-v="shallow">Shallow 淺景深（主體清晰）</button><button class="pill" data-v="deep">Deep 深景深（前後清晰）</button><button class="pill" data-v="flat">Flat 均勻對焦（全景）</button></div>
+      <p class="eff-note" id="eff-dof"></p>
+      <p class="sec" style="margin-bottom:7px;">圖片風格 Image Style</p>
+      <div class="pills" id="g-style"><button class="pill on" data-v="">不指定</button><button class="pill" data-v="editorial">Editorial 雜誌感</button><button class="pill" data-v="minimal">Minimal 極簡</button><button class="pill" data-v="tech">Tech 科技</button><button class="pill" data-v="luxury">Luxury 奢華</button></div>
+      <p class="eff-note" id="eff-style"></p>
+      
+    </div>
+    </div>
+  </details>
+  </div>
   <div class="col-l">
   <!-- 1 Content -->
-  <div class="card">
-    <div class="sh"><span class="sb">1</span><span class="st">內容 Content</span></div>
-    <p class="sec" style="margin-bottom:8px;">商品類型 Product Type</p>
+  <details class="card fold" id="d-content">
+    <summary><span class="sb">3</span><span class="st">內容</span><span class="sum" id="sum-d-content"></span></summary>
+    <div class="fold-body">
+    <div class="opt opt-first"><span class="opt-l">商品類型</span><div class="opt-b">
     <div class="ptype-grid" id="g-ptype">
       <button class="ptype-btn on" data-v="physical">
         <span class="ptype-main">實體商品</span>
@@ -435,6 +661,7 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
         <span class="ptype-sub">情境人像 · 專業感 · 信任感</span>
       </button>
     </div>
+    </div></div>
     <p class="sec" style="margin-bottom:4px;">畫面概念 Scene Concept</p>
     <p class="hint" style="margin-bottom:7px;" id="scene-hint">不填 → 依商品類型產生預設場景；填入 → 取代預設場景。可用中文，要出現在畫面上的字請用「」框起來</p>
     <textarea class="fi" id="f-scene" rows="4" aria-label="畫面概念" aria-describedby="scene-hint" placeholder="e.g. AI 回答列出三個推薦，中間那格是空的，用紅色虛線框標示" oninput="bld()" style="resize:vertical;font-family:inherit;line-height:1.6;"></textarea>
@@ -443,7 +670,7 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
     <div class="field-row"><span class="fl">副標題</span><input class="fi" id="fs" type="text" placeholder="e.g. 皮膚科醫師推薦" oninput="bld()"></div>
     <div class="field-row" style="align-items:flex-start;gap:8px;">
       <span class="fl" style="padding-top:6px;">商品名稱</span>
-      <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+      <div class="prod-in" style="flex:1;display:flex;flex-direction:column;gap:6px;">
         <input class="fi" id="fp" type="text" placeholder="e.g. 玻尿酸精華液保濕組" oninput="bld()" style="margin:0;">
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;color:var(--text2);">
           <input type="checkbox" id="ptag-show" checked onchange="bld()" style="width:13px;height:13px;accent-color:var(--text);cursor:pointer;">
@@ -453,7 +680,7 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
     </div>
     <div class="divider"></div>
     <p class="sec" style="margin-bottom:4px;">強調設計 Accent</p>
-    <p class="hint" style="margin-bottom:9px;">不填 → 不輸出強調指令；樣式決定 AI 語意（CTA 按鈕 vs Badge 標籤）</p>
+    <p class="hint acc-hint" style="margin-bottom:9px;">不填 → 不輸出強調指令；樣式決定 AI 語意（CTA 按鈕 vs Badge 標籤）</p>
     <div class="field-row"><span class="fl">強調文案</span><input class="fi" id="fc" type="text" placeholder="e.g. 立即諮詢 / 限時優惠" oninput="bld();updateAccentUI()"></div>
     <div id="accent-style-row" style="display:none;margin-top:6px;">
       <div class="pills" id="g-badge">
@@ -468,101 +695,21 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
         <div class="color-row">
           <span class="color-label" style="font-size:11px;">強調色</span>
           <div class="color-swatch-wrap"><div class="color-swatch" id="sw-accent" style="background:var(--bg3);border:1.5px dashed var(--border2)"></div><input class="color-input-hidden" type="color" id="cp-accent" value="#f42525" oninput="onAccentCP(this.value)"></div>
-          <input class="color-hex" id="hx-accent" type="text" value="" oninput="onAccentHX(this.value)" maxlength="7" placeholder="不指定（AI 自動）">
+          <input class="color-hex" id="hx-accent" type="text" value="" oninput="onAccentHX(this.value)" maxlength="7" placeholder="不指定">
           <button onclick="clearAccent()" style="font-size:10px;padding:2px 6px;border:0.5px solid var(--border2);border-radius:4px;background:transparent;color:var(--text2);cursor:pointer;margin-left:4px;flex-shrink:0;">清除</button>
         </div>
-        <p style="font-size:11px;color:var(--text3);margin:4px 0 0 0;">CTA 按鈕或 Badge 的顏色；背景自動調整為可突顯此色的中性色調</p>
+        <p class="acc-hint" style="font-size:11px;color:var(--text3);margin:4px 0 0 0;">CTA 按鈕或 Badge 的顏色；背景自動調整為可突顯此色的中性色調</p>
       </div>
-    </div>
-  </div>
-  <!-- 2 Visual -->
-  <details class="card fold" id="d-visual">
-    <summary><span class="sb">2</span><span class="st">視覺語言</span><span class="sum" id="sum-d-visual"></span></summary>
-    <div class="fold-body">
-    <p class="sec">光線風格 Lighting</p>
-    <div class="pills" id="g-light">
-      <button class="pill on" data-v="soft">Soft 柔光</button>
-      <button class="pill" data-v="cinematic">Cinematic 電影感</button>
-      <button class="pill" data-v="studio">Studio 棚拍</button>
-      <button class="pill" data-v="natural">Natural 自然光</button>
-    </div>
-    <button class="light-hint" id="light-hint" style="display:none" onclick="applyLightHint()"></button>
-    <div class="divider"></div>
-    <p class="sec" style="margin-bottom:4px;">品牌色彩系統 Brand Color</p>
-    <p class="hint" style="margin-bottom:9px;">不填 → AI 自由配色；填入 → 適度讓氛圍、光線帶有此色溫</p>
-    <div class="color-section">
-      <div class="color-row">
-        <span class="color-label">品牌色</span>
-        <div class="color-swatch-wrap"><div class="color-swatch" id="sw0" style="background:var(--bg3);border:1.5px dashed var(--border2)"></div><input class="color-input-hidden" type="color" id="cp0" value="#6B5CE7" oninput="onCP(0,this.value)"></div>
-        <input class="color-hex" id="hx0" type="text" value="" oninput="onHX(0,this.value)" maxlength="7" placeholder="不指定（AI 自動）">
-        <button onclick="clearPC()" style="font-size:10px;padding:2px 6px;border:0.5px solid var(--border2);border-radius:4px;background:transparent;color:var(--text2);cursor:pointer;margin-left:4px;flex-shrink:0;">清除</button>
-      </div>
-      <div class="suggest-row" id="suggest-row">
-        <span class="suggest-label">色彩延伸參考：</span>
-        <div class="suggest-chip" id="sc0"></div>
-        <div class="suggest-chip" id="sc1"></div>
-        <span class="suggest-label" style="margin-left:2px;">← 點擊套用</span>
-      </div>
-      <div id="aux-rows"></div>
-      <button class="aux-add" id="aux-add-btn" onclick="addAux()">
-        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        加入輔助色
-      </button>
-    </div>
-    <div class="divider"></div>
-    <p class="sec" style="margin-bottom:7px;">主體位置 Position</p>
-    <div class="pos-grid" id="pos-grid">
-      <button class="pos-btn" data-p="left" data-kw="REQUIRED: subject strictly on left third of frame, large negative space on right side for text, asymmetric composition">
-        <div class="pos-icon"><div class="pos-dot" style="left:16%"></div></div><span class="pos-label">左置 Left</span>
-      </button>
-      <button class="pos-btn on" data-p="center" data-kw="REQUIRED: subject centered in frame, symmetrical balanced composition, equal space on both sides">
-        <div class="pos-icon"><div class="pos-dot" style="left:50%;transform:translate(-50%,-50%)"></div></div><span class="pos-label">置中 Center</span>
-      </button>
-      <button class="pos-btn" data-p="right" data-kw="REQUIRED: subject strictly on right third of frame, large negative space on left side for text, asymmetric composition">
-        <div class="pos-icon"><div class="pos-dot" style="right:16%"></div></div><span class="pos-label">右置 Right</span>
-      </button>
-    </div>
-    <div class="divider"></div>
-    <p class="sec" style="margin-bottom:7px;">畫面潔淨等級 Clean Level</p>
-    <div class="level-grid" id="level-grid">
-      <button class="level-btn on" data-lv="1">
-        <div class="lv-header"><span class="lv-num">Level 1</span><span class="lv-title">Basic Clean</span></div>
-        <p class="lv-desc">少量限制，讓 AI 自由發揮</p>
-        <div class="lv-tags"><span class="lv-tag">no watermark</span><span class="lv-tag">no extra objects</span><span class="lv-tag">clean background</span></div>
-      </button>
-      <button class="level-btn" data-lv="2">
-        <div class="lv-header"><span class="lv-num">Level 2</span><span class="lv-title">Design Control</span></div>
-        <p class="lv-desc">設計穩定性規則，避免版面混亂</p>
-        <div class="lv-tags"><span class="lv-tag">no clutter</span><span class="lv-tag">no overlapping text</span><span class="lv-tag">no random typography</span><span class="lv-tag">consistent spacing</span></div>
-      </button>
-      <button class="level-btn" data-lv="3">
-        <div class="lv-header"><span class="lv-num">Level 3</span><span class="lv-title">Brand Safe</span></div>
-        <p class="lv-desc">商業級嚴格限制，避免錯圖翻車</p>
-        <div class="lv-tags"><span class="lv-tag">no style mixing</span><span class="lv-tag">no incorrect logo</span><span class="lv-tag">no irrelevant objects</span><span class="lv-tag">strict composition</span></div>
-      </button>
-    </div>
-    <div class="divider"></div>
-    <button class="adv-toggle" onclick="toggleAdv()">
-      <svg width="11" height="11" viewBox="0 0 12 12" fill="none" id="adv-icon"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-      進階設定
-    </button>
-    <div class="adv-section" id="adv-sec">
-      <p class="sec" style="margin-bottom:7px;margin-top:3px;">景深 Depth of Field</p>
-      <div class="pills" id="g-dof"><button class="pill on" data-v="">不指定</button><button class="pill" data-v="shallow">Shallow 淺景深（主體清晰）</button><button class="pill" data-v="deep">Deep 深景深（前後清晰）</button><button class="pill" data-v="flat">Flat 均勻對焦（全景）</button></div>
-      <p class="eff-note" id="eff-dof"></p>
-      <p class="sec" style="margin-bottom:7px;">圖片風格 Image Style</p>
-      <div class="pills" id="g-style"><button class="pill on" data-v="">不指定</button><button class="pill" data-v="editorial">Editorial 雜誌感</button><button class="pill" data-v="minimal">Minimal 極簡</button><button class="pill" data-v="tech">Tech 科技</button><button class="pill" data-v="luxury">Luxury 奢華</button></div>
-      <p class="eff-note" id="eff-style"></p>
-      
     </div>
     </div>
   </details>
+  <div class="extras">
   <!-- 3 Reference -->
   <details class="card fold" id="d-ref">
-    <summary><span class="sb">3</span><span class="st">參考圖</span><span class="sum" id="sum-d-ref"></span></summary>
+    <summary><span class="sb">4</span><span class="st">參考圖</span><span class="sum" id="sum-d-ref"></span></summary>
     <div class="fold-body">
     <p class="hint">上傳商品圖或視覺參考，最多 2 種類型、每種 3 張，共 6 張（API 生圖會自動附上；手動模式需逐張複製貼上）</p>
-    <p style="font-size:11px;color:#b7791f;background:rgba(214,158,46,0.08);border-left:2px solid #d69e2e;padding:6px 10px;border-radius:4px;margin-bottom:8px;">建議上傳參考圖，有附圖的生成品質明顯更穩定；建議使用 PNG 格式</p>
+    <p style="font-size:11px;color:var(--warn-text);background:rgba(214,158,46,0.08);border-left:2px solid #d69e2e;padding:6px 10px;border-radius:4px;margin-bottom:8px;">建議上傳參考圖，有附圖的生成品質明顯更穩定；建議使用 PNG 格式</p>
     <div id="ref-groups-container"></div>
     <button class="ref-add-btn" id="ref-add-btn" onclick="showRefPicker()">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -591,16 +738,16 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
   </details>
   <!-- 4 Notes -->
   <details class="card fold" id="d-notes">
-    <summary><span class="sb">4</span><span class="st">額外補充說明</span><span class="sum" id="sum-d-notes"></span></summary>
+    <summary><span class="st">額外補充說明</span><span class="sum" id="sum-d-notes"></span></summary>
     <div class="fold-body">
     <p class="hint" style="margin-bottom:7px;">補充視覺細節（請用英文，指令才有效）</p>
     <textarea class="fi" id="f-extra" rows="3" placeholder="請輸入英文指令 e.g. add metallic texture on product surface, include subtle water droplets effect, cool color temperature" oninput="bld()" style="resize:vertical;font-size:12px;line-height:1.5;padding-top:8px;"></textarea>
     </div>
   </details>
   <!-- 5 Strategy and prompt -->
-  <div class="fold-wrap">
+  <div class="fold-wrap" style="display:contents">
   <details class="card fold" id="d-prompt">
-    <summary><span class="sb">5</span><span class="st">策略與 Prompt</span><span class="sum" id="sum-d-prompt"></span></summary>
+    <summary><span class="st">策略與 Prompt</span><span class="sum" id="sum-d-prompt"></span></summary>
     <div class="fold-body">
     <p class="sec" style="margin-bottom:6px;">視覺策略建議 Strategy</p>
     <div class="strat" id="strat">選擇上方選項後自動產生…</div>
@@ -608,6 +755,10 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
       <button onclick="runConflictCheck()" style="font-size:11px;padding:4px 10px;border:0.5px solid var(--border2);border-radius:6px;background:transparent;color:var(--text2);cursor:pointer;">⚠ 檢查選項衝突 Check Conflicts</button>
     </div>
     <div class="divider"></div>
+<button class="copy-btn" id="cpb" onclick="cpAll()">
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M11 5V3a2 2 0 00-2-2H3a2 2 0 002 2h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        複製完整 Prompt
+      </button>
     <div class="prompt-block" id="prompt-block">
       <div class="prompt-section" id="ps-intent-row" style="display:none"><span class="ps-label">INTENT</span><span class="ps-value" id="ps-intent-val">—</span></div>
       <div class="prompt-section"><span class="ps-label">SUBJECT</span><span class="ps-value" id="ps-subject">—</span></div>
@@ -626,10 +777,7 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
     </div>
     </div>
   </details>
-      <button class="copy-btn" id="cpb" onclick="cpAll()">
-        <svg width="11" height="11" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M11 5V3a2 2 0 00-2-2H3a2 2 0 002 2h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        複製完整 Prompt
-      </button>
+
   </div>
   <div class="hist-section">
     <button class="hist-toggle" onclick="toggleHist(this)">
@@ -658,10 +806,12 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
     </div>
   </div>
   </div>
+  </div>
 
   <!-- Preview and generate -->
   <div class="col-r">
   <div class="api-section">
+    <div class="sh r-head"><span class="sb">5</span><span class="st">預覽與生成</span></div>
     <div class="r-scroll">
     <div class="ratio-grid" id="ratio-grid">
       <button class="ratio-btn on" data-r="1:1" data-ar="1:1"><span class="r-main">1 : 1</span><span class="r-sub">Shopee 主圖、IG 貼文、FB 廣告</span></button>
@@ -767,7 +917,7 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
     </div>
       <p class="g-note warn" id="preview-note"></p>
     <div class="gen-status" id="gen-status" role="status"></div>
-      <div class="out-row"><button class="g-second" id="copy-img-btn" style="display:none;" onclick="copyResult()">複製圖片</button><button class="download-btn" id="dl-btn" onclick="downloadImg()">
+      <div class="out-row"><button class="g-second" id="zoom-btn" style="display:none" onclick="openZoom()">放大檢視</button><button class="g-second" id="copy-img-btn" style="display:none;" onclick="copyResult()">複製圖片</button><button class="download-btn" id="dl-btn" onclick="downloadImg()">
       <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="12" width="12" height="2" rx="1" fill="currentColor"/></svg>
       下載圖片
     </button></div>
@@ -778,6 +928,7 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
   </div>
   </div>
 </div>
+<dialog id="zoom" aria-label="放大檢視成品"><img id="zoom-img" alt="生成成品"><button class="g-second" onclick="document.getElementById('zoom').close()">關閉</button></dialog>
 <script>
 var dot={x:0.5,y:0.5};var dotMoved=false;
 var selAudience='b2c';
@@ -1390,12 +1541,12 @@ function updateGenUI(){
   el('free-note').textContent=s.note;
   el('free-go').textContent='複製 Prompt 並開啟 '+s.name;
   renderFreeRefs(refs);
-  var p=m.price[el('api-size').value];
+  var p=m.price[el('api-size').value],refWarn='';
   var note=m.note+(p?' 每張約 US$'+p.toFixed(3)+'（預估，另計輸入與思考用量）。':' 費用請見 Google 定價頁。');
-  if(m.noRef&&refs.some(function(r){return m.noRef.indexOf(r.g.type)>-1;}))note+=' 目前附有人物或風格參考圖，建議改用 Nano Banana 3。';
+  if(m.noRef&&refs.some(function(r){return m.noRef.indexOf(r.g.type)>-1;}))refWarn='目前附有人物或風格參考圖，此模型不支援，建議改用 Nano Banana 3。';
   el('api-model-note').textContent=note;
   var plan=ratioPlan(currentRatio(),m.ratios);
-  el('api-ratio-note').textContent=genMode==='api'&&plan?ratioText(plan):'';
+  el('api-ratio-note').textContent=genMode==='api'?[plan?ratioText(plan):'',refWarn].filter(Boolean).join(' '):'';
   // 比例欄位旁直接提示，兩種生圖方式都看得到
   var rn='';
   if(selRatio==='custom'){
@@ -1404,7 +1555,7 @@ function updateGenUI(){
   }
   el('ratio-note').textContent=rn;
   el('ratio-use').textContent=selRatio==='custom'?'':(document.querySelector('#ratio-grid .on .r-sub')||{}).textContent||'';
-  updateStale();updateSummaries();
+  updateStale();updateSummaries();fitSoon();
 }
 
 // ── Manual mode ──
@@ -1493,11 +1644,11 @@ function setStage(v){
   var r=stage==='result';
   document.querySelector('#stage-tabs [data-v=result]').style.display=has?'':'none';
   document.querySelectorAll('#stage-tabs .pill').forEach(function(p){p.classList.toggle('on',p.dataset.v===stage);});
-  updateStale();
+  updateStale();fitSoon();
   el('img-result').classList.toggle('show',r);
   el('img-placeholder').style.display=r?'none':'block';
   el('dl-btn').classList.toggle('show',r);
-  el('copy-img-btn').style.display=r?'block':'none';
+  el('copy-img-btn').style.display=el('zoom-btn').style.display=r?'block':'none';
   el('crop-btn').style.display=r&&resultImg.cropped?'block':'none';
   layoutLogo();
 }
@@ -1556,7 +1707,7 @@ function updateMock(){
   var on=logoActive(),lay=el('mk-logo'),capTxt='文字和主視覺為示意，實際由 AI 決定。';
   k.classList.toggle('has-logo',on);
   if(!on)lay.style.display='none';
-  else{var i=placeLogo(k,lay,1080,1080/r);capTxt='Logo '+i.w+' × '+i.h+' px，距邊界 '+i.m+' px（以 1080 px 寬計算）\n'+capTxt;}
+  else{var i=placeLogo(k,lay,1080,1080/r);capTxt='Logo '+i.w+' × '+i.h+' px，距邊界 '+i.m+' px（1080 寬）\n'+capTxt;}
   el('mock-cap').textContent=currentRatio()+'　'+capTxt;
 }
 function mockHit(){
@@ -1641,6 +1792,108 @@ function saveLogo(){
     return true;
   }catch(e){try{localStorage.removeItem(LOGO_KEY);}catch(e2){}return false;}
 }
+// ── 版面貼合視窗 ──
+// 寬螢幕固定為一個視窗高，由象限圖、畫面概念、預覽圖吸收剩餘空間；窄螢幕一次展開一個步驟
+var STEPS=['d-brand','d-visual','d-content'],fitT=0,wasShell=null;
+function isMid(){return !isShell()&&window.innerWidth>=760;}
+function isWide(){return isShell()||isMid();}
+function isShell(){return window.innerWidth>=1120&&window.innerHeight>=600;}
+function fitSoon(){cancelAnimationFrame(fitT);fitT=requestAnimationFrame(fitLayout);}
+function fitLayout(){
+  var app=document.querySelector('.app'),on=isShell();
+  var mode=on?'shell':isMid()?'mid':'single';
+  if(mode!==wasShell){
+    app.classList.toggle('shell',on);app.classList.toggle('mid',mode==='mid');document.body.classList.toggle('fit',on);document.body.classList.toggle('top-ver',mode!=='single');
+    if(on)STEPS.forEach(openFold);
+    else{
+      STEPS.forEach(function(id,i){el(id).open=window.innerWidth>=760?i===0:i===2;});
+      ['--q','--mk','--rs','--rp'].forEach(function(v){app.style.removeProperty(v);});el('f-scene').style.height='';
+    }
+    wasShell=mode;draw();
+  }
+  if(mode==='single')return;
+  setTimeout(sizePanels,0);
+  var set=function(v,x){app.style.setProperty(v,Math.round(x)+'px');};
+  var lim=function(x,a,b){return Math.max(a,Math.min(b,x));};
+  var H=function(e){return e.getBoundingClientRect().height;};
+  if(on){
+  // 左欄：先調列距，再調象限圖
+  var b=document.querySelector('.col-b'),qo=document.querySelector('.q-outer');
+  var usedB=function(){return b.lastElementChild.getBoundingClientRect().bottom-b.firstElementChild.getBoundingClientRect().top;};
+  set('--rp',4);set('--q',140);
+  var free=b.clientHeight-usedB(),rows=b.querySelectorAll('.opt').length||1;
+  set('--rp',lim(4+free*0.4/(rows*2),4,11));
+  free=b.clientHeight-usedB();set('--q',lim(140+free,140,300));
+  draw();
+  // 中欄：畫面概念的輸入框
+  var l=document.querySelector('.col-l'),c=el('d-content'),ta=el('f-scene');
+  if(c.open){
+    ta.style.height='60px';
+    var spare=l.clientHeight-H(document.querySelector('.extras'))-8-c.scrollHeight-2;
+    ta.style.height=lim(60+spare,60,300)+'px';
+  }
+  }
+  // 較窄視窗：輸入框也跟著視窗高度縮放
+  if(!on&&el('d-content').open){
+    el('f-scene').style.height='60px';
+    el('f-scene').style.height=lim(60+window.innerHeight-12-document.querySelector('.extras').getBoundingClientRect().bottom-window.scrollY,60,200)+'px';
+  }
+  // 右欄：預覽圖
+  var s=document.querySelector('.r-scroll'),res=stage==='result',v=res?'--rs':'--mk',lo=res?170:110,hi=res?900:340;
+  set(v,lo);
+  var last=el('d-logo'),used=last.getBoundingClientRect().bottom-s.getBoundingClientRect().top+s.scrollTop+8;
+  var pic=res?el('img-result'):el('mock'),hNow=H(pic);
+  if(hNow){
+    var want=hNow+s.clientHeight-used,ratio=pic.clientWidth/hNow;
+    set(v,lim(Math.min(want,s.clientWidth/ratio),lo,hi));
+  }
+}
+function sizePanels(){
+  var x=document.querySelector('.extras');x.style.setProperty('--pan',Math.max(220,x.getBoundingClientRect().top-20)+'px');
+}
+function closePanels(except){
+  document.querySelectorAll('.extras details[open]').forEach(function(d){if(d!==except)d.open=false;});
+  if(except!=='hist'&&el('hist-body').classList.contains('open'))document.querySelector('.hist-toggle').click();
+}
+// Key 填好後，如果右欄放不下就收起生成設定，把空間還給預覽
+function onKeyFilled(){
+  updateSummaries();
+  var s=document.querySelector('.r-scroll');
+  if(isWide()&&el('api-key').value.trim().length>=20&&s.scrollHeight>s.clientHeight+4){el('d-gen').open=false;s.scrollTop=0;}
+}
+function initFit(){
+  paintThemeBtn();
+  el('api-key').addEventListener('change',onKeyFilled);
+  window.addEventListener('resize',fitSoon);
+  document.querySelectorAll('.extras details').forEach(function(d){d.addEventListener('toggle',function(){sizePanels();if(d.open&&isWide())closePanels(d);});});
+  document.querySelector('.hist-toggle').addEventListener('click',function(){sizePanels();if(isWide())closePanels('hist');});
+  // 點面板外或按 Esc 關閉
+  document.addEventListener('pointerdown',function(e){if(isWide()&&!e.target.closest('.extras'))closePanels();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isWide()&&!el('zoom').open)closePanels();});
+  STEPS.concat(['d-gen','d-logo']).forEach(function(id){el(id).addEventListener('toggle',function(){
+    if(!isShell()&&el(id).open&&STEPS.indexOf(id)>-1)STEPS.forEach(function(o){if(o!==id)el(o).open=false;});
+    fitSoon();
+  });});
+  if(window.ResizeObserver)new ResizeObserver(fitSoon).observe(document.querySelector('.r-foot'));
+  fitLayout();
+}
+// ── 深色／亮色：只改介面，不影響 Prompt、版面示意與成品 ──
+var THEME_KEY='mvg_theme';
+function isLight(){return document.documentElement.dataset.theme==='light';}
+function paintThemeBtn(){
+  var next=isLight()?'深色':'亮色';
+  el('theme-txt').textContent=next;el('theme-btn').setAttribute('aria-label','切換為'+next+'介面');el('theme-btn').title='切換為'+next+'介面';
+}
+function toggleTheme(){
+  if(isLight())delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme='light';
+  try{localStorage.setItem(THEME_KEY,isLight()?'light':'dark');}catch(e){}
+  paintThemeBtn();draw();
+}
+function openZoom(){
+  if(!resultImg.shown)return;
+  try{el('zoom-img').src=finalSrc();}catch(e){el('zoom-img').src=resultImg.shown;}
+  el('zoom').showModal();
+}
 function openFold(id){el(id).open=true;}
 // ── 成品是否仍符合目前設定。Logo 是事後疊上的，改 Logo 不算過期 ──
 var resultSig='';
@@ -1660,14 +1913,16 @@ function updateSummaries(){
   var on=function(g){var b=document.querySelector('#'+g+' .on');if(!b)return'';return(b.querySelector('.aud-main,.goal-main')||b).textContent.trim();};
   var zh=function(s){var m=s.match(/[\u4e00-\u9fff]+/);return m?m[0]:s;};
   var put=function(id,a){el('sum-'+id).textContent=a.filter(Boolean).join(' · ');};
+  el('b2b-hint').style.display=selAudience==='b2b'&&dot.x>=0.4?'block':'none'; // 已是理性定位就不必提醒
   put('d-brand',[el('blabel').textContent,on('g-audience').split(' ')[0],on('g-goal').split(' ')[0],on('g-em')]);
+  put('d-content',[el('fh').value.trim()||'尚未填寫主標題']);
   put('d-visual',[zh(on('g-light')),primaryColor?primaryColor.toUpperCase():'品牌色未指定',Object.keys(auxColors).length?'輔助色 '+Object.keys(auxColors).length:'',zh(on('pos-grid')),'潔淨 Level '+selLv]);
   var rf=refGroups.map(function(g,gi){var n=0;for(var i=0;i<3;i++)if(refData[gi+'-'+i])n++;return g.label+' '+n+' 張';});
   put('d-ref',rf.length?rf:['尚未加入']);
   put('d-notes',[el('f-extra').value.trim()||'未填寫']);
   put('d-prompt',['需要時展開']);
   var m=getModel(),p=m.price[el('api-size').value];
-  put('d-gen',genMode==='api'?['API',m.id==='custom'?(el('custom-model').value.trim()||'自訂模型'):m.name.replace(/（.*?）/,''),el('api-size').value,p?'約 US$'+p.toFixed(3):'']:['手動',getFree().name]);
+  put('d-gen',genMode==='api'?[m.id==='custom'?(el('custom-model').value.trim()||'自訂模型'):m.name.replace(/（.*?）/,''),el('api-size').value,p?'US$'+p.toFixed(3):'',el('api-key').value.trim()?'':'未填 Key']:['手動',getFree().name]);
   put('d-logo',logo.data?[{'top-left':'左上','top-right':'右上','bottom-left':'左下','bottom-right':'右下'}[logo.pos],logo.on?'已疊上':'未疊上']:['未上傳']);
 }
 function paintLogoUI(){
@@ -1878,7 +2133,12 @@ function initGen(){
   try{setLogo(JSON.parse(localStorage.getItem(LOGO_KEY)));}catch(e){}
   var framed=true;try{framed=window.top!==window;}catch(e){}
   if(framed)el('preview-note').textContent=PREVIEW_MSG+'。';
-  el('d-brand').addEventListener('toggle',function(){if(this.open&&this.getBoundingClientRect().top<0)this.scrollIntoView();});
+  el('d-brand').addEventListener('toggle',function(){if(this.open)draw();});
+  el('zoom').addEventListener('click',function(e){if(e.target===this)this.close();});
+  // 精簡後看不到的說明，改用滑鼠停留提示
+  document.querySelectorAll('.aud-btn,.goal-btn,.ptype-btn,.ratio-btn,.level-btn').forEach(function(b){
+    var d=b.querySelector('.aud-sub,.goal-sub,.ptype-sub,.r-sub,.lv-desc');if(d)b.title=d.textContent;
+  });
   var dz=el('free-drop');
   dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('over');});
   dz.addEventListener('dragleave',function(){dz.classList.remove('over');});
@@ -2178,22 +2438,22 @@ function draw(){
   var cv=document.getElementById('qc');var dpr=window.devicePixelRatio||1;var sz=cv.offsetWidth;
   cv.width=sz*dpr;cv.height=sz*dpr;var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
   var S=sz,pad=28,inn=S-pad*2;
-  var qc=[['#1e1a2e','#151e1a'],['#181e28','#1e2010']];
+  var lt=isLight(),qc=lt?[['#e6e1f5','#dcefe4'],['#dfe8f6','#f1f0d2']]:[['#1e1a2e','#151e1a'],['#181e28','#1e2010']];
   function rr(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,5);ctx.fill();}
   rr(pad,pad,inn/2,inn/2,qc[0][0]);rr(pad+inn/2,pad,inn/2,inn/2,qc[0][1]);
   rr(pad,pad+inn/2,inn/2,inn/2,qc[1][0]);rr(pad+inn/2,pad+inn/2,inn/2,inn/2,qc[1][1]);
-  ctx.fillStyle='rgba(160,158,150,0.45)';ctx.font='9px sans-serif';ctx.textAlign='center';
+  ctx.fillStyle=lt?'rgba(50,46,36,0.78)':'rgba(160,158,150,0.45)';ctx.font='9px sans-serif';ctx.textAlign='center';
   ctx.fillText('Tech / Minimal',pad+inn/4,pad+inn/4+4);ctx.fillText('Luxury Lifestyle',pad+inn*3/4,pad+inn/4+4);
   ctx.fillText('Value / Practical',pad+inn/4,pad+inn*3/4+4);ctx.fillText('Playful / Warm',pad+inn*3/4,pad+inn*3/4+4);
-  ctx.strokeStyle='rgba(160,158,150,0.12)';ctx.lineWidth=0.5;ctx.setLineDash([3,3]);
+  ctx.strokeStyle=lt?'rgba(60,55,40,0.28)':'rgba(160,158,150,0.12)';ctx.lineWidth=0.5;ctx.setLineDash([3,3]);
   ctx.beginPath();ctx.moveTo(pad,S/2);ctx.lineTo(S-pad,S/2);ctx.stroke();
   ctx.beginPath();ctx.moveTo(S/2,pad);ctx.lineTo(S/2,S-pad);ctx.stroke();ctx.setLineDash([]);
   var dx=pad+dot.x*inn,dy=pad+dot.y*inn;
-  ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=0.5;
+  ctx.strokeStyle=lt?'rgba(0,0,0,0.10)':'rgba(255,255,255,0.04)';ctx.lineWidth=0.5;
   ctx.beginPath();ctx.moveTo(dx,pad);ctx.lineTo(dx,S-pad);ctx.stroke();
   ctx.beginPath();ctx.moveTo(pad,dy);ctx.lineTo(S-pad,dy);ctx.stroke();
-  ctx.beginPath();ctx.arc(dx,dy,10,0,Math.PI*2);ctx.fillStyle='rgba(200,200,200,0.12)';ctx.fill();
-  ctx.beginPath();ctx.arc(dx,dy,5,0,Math.PI*2);ctx.fillStyle='#e8e6df';ctx.fill();
+  ctx.beginPath();ctx.arc(dx,dy,10,0,Math.PI*2);ctx.fillStyle=lt?'rgba(28,27,25,0.16)':'rgba(200,200,200,0.12)';ctx.fill();
+  ctx.beginPath();ctx.arc(dx,dy,5,0,Math.PI*2);ctx.fillStyle=lt?'#1c1b19':'#e8e6df';ctx.fill();
 }
 function onQ(e){
   var cv=document.getElementById('qc');var rect=cv.getBoundingClientRect();
@@ -2740,7 +3000,7 @@ function cpAll(){
   });
 }
 
-initGen();
+initGen();initFit();
 setTimeout(function(){
   draw();updateSugg(primaryColor);
   document.getElementById('kw-brand').innerHTML=getBKw(dot.x,dot.y).map(function(k){return'<span class="kw">'+k+'</span>';}).join('');
