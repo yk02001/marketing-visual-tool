@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marketing Visual Generator</title>
-<script>try{if(localStorage.getItem('mvg_theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+<script>(function(){var t;try{t=localStorage.getItem('mvg_theme_v2');}catch(e){}if(t!=='dark')document.documentElement.dataset.theme='light';})();</script>
 <style>
 :root{
   --bg:#0f0f0f;--bg2:#1a1a1a;--bg3:#242424;
@@ -458,7 +458,7 @@ body.fit .cols{padding-bottom:0;}
   .r-foot{flex-shrink:0;border-top:0.5px solid var(--border);padding:12px 16px 14px;}
 }
 /* theme */
-:root{--ok:#5aae7c;--err:#e05a5a;}
+:root{--ok:#5aae7c;--err:#ee7272;--text3:#9c9990;}
 .gen-status.success,.g-ref.done{color:var(--ok);}.g-ref.done{border-color:var(--ok);}.gen-status.error{color:var(--err);}
 .hd-acts{display:flex;gap:8px;flex-shrink:0;}
 .hd-acts .hd-btn{display:inline-flex;align-items:center;gap:6px;}
@@ -478,7 +478,7 @@ body.top-ver .version-footer{right:calc(max(0px,(100vw - 1760px)/2) + 218px);}
 [data-theme=light] :is(.aud-btn.on .aud-sub,.goal-btn.on .goal-sub,.ratio-btn.on .r-sub,.ptype-btn.on .ptype-sub,.level-btn.on .lv-desc,.level-btn.on .lv-num,.mode-btn.on .mode-sub){color:rgba(255,255,255,.75);}
 [data-theme=light] .pos-icon{background:rgba(0,0,0,.08);}
 [data-theme=light] .pos-btn.on .pos-icon{background:rgba(255,255,255,.2);}
-[data-theme=light] .mock{border:1px solid var(--border);}
+[data-theme=light] .mock{outline:1px solid var(--border);}
 [data-theme=light] .logo-thumb{border:1px solid var(--border);}
 [data-theme=light] .img-result{outline:1px solid var(--border);}
 [data-theme=light] :is(.shell,.mid) .extras .fold[open]>.fold-body,[data-theme=light] :is(.shell,.mid) .extras .hist-body.open{box-shadow:0 10px 36px rgba(40,35,20,.22);}
@@ -874,7 +874,7 @@ body.top-ver .version-footer{right:calc(max(0px,(100vw - 1760px)/2) + 218px);}
         <div class="g-field"><label for="api-model">模型</label><select id="api-model" onchange="onModelChange()"></select></div>
         <div class="g-field"><label for="api-size">解析度</label><select id="api-size" onchange="onSizeChange()"></select></div>
       </div>
-      <div class="g-field" id="custom-model-row" style="display:none;margin-bottom:8px;"><label for="custom-model">Gemini 模型 ID</label><input id="custom-model" type="text" placeholder="e.g. gemini-nano-banana-3" autocomplete="off" spellcheck="false" oninput="saveGenPref()"></div>
+      <div class="g-field" id="custom-model-row" style="display:none;margin-bottom:8px;"><label for="custom-model">Gemini 模型 ID</label><input id="custom-model" type="text" placeholder="e.g. gemini-nano-banana-3" autocomplete="off" spellcheck="false" oninput="saveGenPref()"><p class="g-note" style="margin:5px 0 0;">僅支援 Google Gemini 生圖模型，建議先用 1K 測試</p></div>
       <p class="g-note" id="api-model-note"></p>
       <div class="api-label"><label for="api-key">Gemini API Key</label><span class="api-badge">不儲存，重新整理後需重貼</span></div>
       <div class="api-input-wrap">
@@ -1462,7 +1462,7 @@ var API_MODELS=[
   {id:'gemini-nano-banana-3',name:'Nano Banana 3（建議）',ratios:RATIOS_WIDE,price:{'1K':0.034,'2K':0.050,'4K':0.113},note:'最新的主力模型，適合多數行銷圖。'},
   {id:'gemini-3-pro-image',name:'Nano Banana Pro',ratios:RATIOS_STD,price:{'1K':0.134,'2K':0.134,'4K':0.24},note:'單價較高，可用來比較複雜構圖的效果。'},
   {id:'gemini-3.1-flash-lite-image',name:'Nano Banana 2 Lite（快速）',ratios:RATIOS_STD,price:{'1K':null},note:'速度快，適合草稿；不支援人物與風格參考圖。',noRef:['person','style']},
-  {id:'custom',name:'自訂模型 ID…',ratios:RATIOS_STD,price:{'1K':null,'2K':null,'4K':null},note:'模型更新時，可直接填入新的 Gemini 生圖模型 ID。'}
+  {id:'custom',name:'自訂 Gemini 模型 ID（進階）',ratios:RATIOS_STD,price:{'1K':null,'2K':null,'4K':null},note:'無法預估自訂模型的單價。'}
 ];
 var FREE_SERVICES=[
   {id:'gemini',name:'Gemini',url:'https://gemini.google.com/app',note:'Nano Banana 3，需滿 18 歲。每日有上限，Google 未公布張數。'},
@@ -1878,7 +1878,7 @@ function initFit(){
   fitLayout();
 }
 // ── 深色／亮色：只改介面，不影響 Prompt、版面示意與成品 ──
-var THEME_KEY='mvg_theme';
+var THEME_KEY='mvg_theme_v2';
 function isLight(){return document.documentElement.dataset.theme==='light';}
 function paintThemeBtn(){
   var next=isLight()?'深色':'亮色';
@@ -2442,7 +2442,7 @@ function draw(){
   function rr(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,5);ctx.fill();}
   rr(pad,pad,inn/2,inn/2,qc[0][0]);rr(pad+inn/2,pad,inn/2,inn/2,qc[0][1]);
   rr(pad,pad+inn/2,inn/2,inn/2,qc[1][0]);rr(pad+inn/2,pad+inn/2,inn/2,inn/2,qc[1][1]);
-  ctx.fillStyle=lt?'rgba(50,46,36,0.78)':'rgba(160,158,150,0.45)';ctx.font='9px sans-serif';ctx.textAlign='center';
+  ctx.fillStyle=lt?'rgba(50,46,36,0.78)':'rgba(200,198,190,0.78)';ctx.font='9px sans-serif';ctx.textAlign='center';
   ctx.fillText('Tech / Minimal',pad+inn/4,pad+inn/4+4);ctx.fillText('Luxury Lifestyle',pad+inn*3/4,pad+inn/4+4);
   ctx.fillText('Value / Practical',pad+inn/4,pad+inn*3/4+4);ctx.fillText('Playful / Warm',pad+inn*3/4,pad+inn*3/4+4);
   ctx.strokeStyle=lt?'rgba(60,55,40,0.28)':'rgba(160,158,150,0.12)';ctx.lineWidth=0.5;ctx.setLineDash([3,3]);
