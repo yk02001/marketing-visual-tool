@@ -188,8 +188,24 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
 .gen-status{font-size:12px;color:var(--text3);margin-top:8px;min-height:18px;text-align:center;}
 .gen-status.error{color:#e05a5a;}
 .gen-status.success{color:#5aae7c;}
-.img-placeholder{margin-top:10px;height:100px;border-radius:var(--radius-sm);background:var(--bg3);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;}
-.img-placeholder span{font-size:12px;color:var(--text3);}
+.img-placeholder{margin-top:10px;}
+.mock{position:relative;margin:0 auto;background:#f3f2f0;color:#1c1b1a;border-radius:var(--radius-sm);overflow:hidden;container-type:inline-size;}
+.mock.dark{background:#2b2a28;color:#f3f2f0;}
+.mk-text{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25;}
+.mk-h{font-weight:700;opacity:.55;}
+.mk-s{opacity:.45;margin-top:.35em;}
+.mk-main{position:absolute;border:1px dashed currentColor;border-radius:8px;opacity:.32;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.mk-cta{position:absolute;transform:translate(-50%,-50%);background:#8b8985;color:#fff;border-radius:6px;padding:.5em 1.4em;white-space:nowrap;opacity:.75;}
+.mk-logo{position:absolute;display:none;}
+.gd{position:absolute;display:none;pointer-events:none;color:#1677ff;font-size:10px;line-height:1;}
+.gd b{position:absolute;background:#1677ff;color:#fff;border-radius:3px;padding:2px 4px;font-weight:500;white-space:nowrap;}
+.gd-x{border-top:1px solid;}.gd-x b{left:1px;top:4px;}.gd-x.end b{left:auto;right:1px;}
+.gd-y{border-left:1px solid;}.gd-y b{top:1px;left:4px;}.gd-y.end b{top:auto;bottom:1px;}
+.mock.has-logo .gd,.img-result.adjusting .gd{display:block;}
+.mock-cap{white-space:pre-line;font-size:12px;color:var(--text2);text-align:center;line-height:1.6;margin-top:8px;}
+.rng-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-top:5px;}
+.rng-ends i{font-style:normal;}
+.logo-sliders input{margin-top:2px !important;}
 .download-btn{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;padding:6px 12px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;margin-top:7px;width:100%;}
 .download-btn:hover{background:var(--bg3);}
 .download-btn{display:none;}
@@ -630,6 +646,7 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
         <button class="api-toggle" onclick="toggleKey()" id="key-toggle" aria-label="顯示或隱藏 API Key">👁</button>
       </div>
       <p class="api-note">Key 只會送往 Google。前往 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--text2)">Google AI Studio</a> 申請；申請免費，但生圖需先開通付費。</p>
+      <p class="g-note warn" id="preview-note"></p>
       <button class="gen-btn" id="gen-btn" onclick="generate()">產生這張圖</button>
     </div>
     <div class="logo-box">
@@ -647,15 +664,27 @@ body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helveti
           <button class="pill on" data-v="top-left">左上</button><button class="pill" data-v="top-right">右上</button><button class="pill" data-v="bottom-left">左下</button><button class="pill" data-v="bottom-right">右下</button>
         </div>
         <div class="logo-sliders">
-          <label>大小 <span id="logo-size-v"></span><input type="range" id="logo-size" min="8" max="50" value="24" oninput="onLogoChange()"></label>
-          <label>邊距 <span id="logo-margin-v"></span><input type="range" id="logo-margin" min="2" max="15" value="6" oninput="onLogoChange()"></label>
+          <label>大小<span class="rng-ends"><i>小</i><i>大</i></span><input type="range" id="logo-size" min="4" max="50" value="24" oninput="onLogoChange()"></label>
+          <label>與邊界距離<span class="rng-ends"><i>近</i><i>遠</i></span><input type="range" id="logo-margin" min="2" max="15" value="6" oninput="onLogoChange()"></label>
         </div>
       </div>
       <p class="g-note warn" id="logo-note" style="margin:8px 0 0;"></p>
     </div>
     <div class="gen-status" id="gen-status" role="status"></div>
-    <div class="img-placeholder" id="img-placeholder"><span>圖片出現在這裡</span></div>
-    <div class="img-result" id="img-result"><img id="result-img" src="" alt="生成圖片" onload="layoutLogo()"><img id="logo-layer" alt=""></div>
+    <div class="img-placeholder" id="img-placeholder">
+      <div class="mock" id="mock" role="img" aria-label="版面預覽">
+        <div class="mk-text" id="mk-text"><span class="mk-h" id="mk-h"></span><span class="mk-s" id="mk-s"></span></div>
+        <div class="mk-main" id="mk-main">主視覺</div>
+        <span class="mk-cta" id="mk-cta"></span>
+        <img class="mk-logo" id="mk-logo" alt="">
+        <span class="gd gd-x"><b></b></span><span class="gd gd-y"><b></b></span>
+      </div>
+      <p class="mock-cap" id="mock-cap"></p>
+    </div>
+    <div class="pills" id="stage-tabs" style="display:none;margin-top:10px;">
+      <button class="pill" data-v="mock" onclick="setStage('mock')">版面預覽</button><button class="pill" data-v="result" onclick="setStage('result')">生成成品</button>
+    </div>
+    <div class="img-result" id="img-result"><img id="result-img" src="" alt="生成圖片" onload="layoutLogo()"><img id="logo-layer" alt=""><span class="gd gd-x"><b></b></span><span class="gd gd-y"><b></b></span></div>
     <button class="g-second" id="crop-btn" style="display:none" onclick="toggleCrop()"></button>
     <button class="download-btn" id="dl-btn" onclick="downloadImg()">
       <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="12" width="12" height="2" rx="1" fill="currentColor"/></svg>
@@ -1237,6 +1266,8 @@ function refList(){
 }
 function updateGenUI(){
   if(!el('api-model')||!el('api-model').options.length)return;
+  var rNow=currentRatio();
+  if(stageRatio!==rNow){stageRatio=rNow;setStage('mock');}else if(stage==='mock')layoutLogo();
   var refs=refList(),s=getFree(),m=getModel();
   el('free-note').textContent=s.note;
   el('free-go').textContent='複製 Prompt 並開啟 '+s.name;
@@ -1319,11 +1350,21 @@ function showResult(full,cropped){
   el('crop-btn').style.display=cropped?'block':'none';
   paintResult();
 }
+var stage='mock',stageRatio='';
+function setStage(v){
+  var has=!!resultImg.shown;stage=has&&v==='result'?'result':'mock';
+  var r=stage==='result';
+  el('stage-tabs').style.display=has?'flex':'none';
+  document.querySelectorAll('#stage-tabs .pill').forEach(function(p){p.classList.toggle('on',p.dataset.v===stage);});
+  el('img-result').classList.toggle('show',r);
+  el('img-placeholder').style.display=r?'none':'block';
+  el('dl-btn').classList.toggle('show',r);
+  el('crop-btn').style.display=r&&resultImg.cropped?'block':'none';
+  layoutLogo();
+}
 function paintResult(){
   el('result-img').src=resultImg.shown;
-  el('img-result').classList.add('show');
-  el('img-placeholder').style.display='none';
-  el('dl-btn').classList.add('show');
+  setStage('result');
   el('dl-btn').dataset.src=resultImg.shown;
   el('crop-btn').textContent=resultImg.shown===resultImg.full?'改看裁切後的版本':'改看未裁切的原圖';
 }
@@ -1341,14 +1382,70 @@ function logoBox(W,H){
   return{x:/right/.test(logo.pos)?W-m-w:m,y:/bottom/.test(logo.pos)?H-m-h:m,w:w,h:h};
 }
 function logoActive(){return!!(logo.data&&logo.on&&logoImg);}
-function layoutLogo(){
-  var im=el('result-img'),lay=el('logo-layer'),W=im.naturalWidth,H=im.naturalHeight;
-  if(!logoActive()||!W||!resultImg.shown){lay.style.display='none';el('logo-note').textContent=logo.data?logo.warn||'':'';return;}
-  var b=logoBox(W,H);
+// 把 Logo 與距離線放進容器；距離以常見的 1080px 寬稿件換算
+function placeLogo(box,lay,W,H){
+  var b=logoBox(W,H),pc=function(v,all){return v/all*100+'%';};
   if(lay.src!==logo.data)lay.src=logo.data;
-  lay.style.left=b.x/W*100+'%';lay.style.top=b.y/H*100+'%';lay.style.width=b.w/W*100+'%';lay.style.height=b.h/H*100+'%';
+  lay.style.left=pc(b.x,W);lay.style.top=pc(b.y,H);lay.style.width=pc(b.w,W);lay.style.height=pc(b.h,H);
   lay.style.display='block';
-  el('logo-note').textContent=[logo.warn,logoCheck(im,b)].filter(Boolean).join(' ');
+  var right=/right/.test(logo.pos),bottom=/bottom/.test(logo.pos),m=right?W-b.x-b.w:b.x,px=Math.round(m/W*1080);
+  var gx=box.querySelector('.gd-x'),gy=box.querySelector('.gd-y');
+  gx.style.left=pc(right?b.x+b.w:0,W);gx.style.width=pc(m,W);gx.style.top=pc(b.y+b.h/2,H);
+  gy.style.top=pc(bottom?b.y+b.h:0,H);gy.style.height=pc(m,H);gy.style.left=pc(b.x+b.w/2,W);
+  gx.classList.toggle('end',right);gy.classList.toggle('end',bottom);
+  gx.firstChild.textContent=gy.firstChild.textContent=px;
+  return{b:b,w:Math.round(b.w/W*1080),h:Math.round(b.h/W*1080),m:px};
+}
+function textUnits(s){var n=0;for(var i=0;i<s.length;i++)n+=s.charCodeAt(i)>255?1:0.56;return Math.max(n,1);}
+// 生成前的版面預覽：比例與 Logo 是準確的，文字與主視覺只是示意
+function updateMock(){
+  var k=el('mock');if(!k)return;
+  var r=ratioNum(currentRatio());if(isNaN(r))r=1;r=Math.max(0.2,Math.min(6,r));
+  k.style.aspectRatio=String(r);k.style.width='min(100%,'+Math.round(560*r)+'px)';
+  k.classList.toggle('dark',!!(logo.data&&logo.light));
+  var h=el('fh').value.trim()||'主標題',s=el('fs').value.trim(),c=el('fc').value.trim();
+  var wide=r>=1.6,side=wide&&selPos!=='center',tx=el('mk-text'),mn=el('mk-main'),ct=el('mk-cta');
+  var tw=side?42:(wide?50:60),u=textUnits(h),cap=wide?16/r:9,fs=Math.max(Math.min(tw/u,cap),wide?8/r:4);
+  var left=side?(selPos==='left'?52:6):(100-tw)/2;
+  tx.style.width=tw+'%';tx.style.left=left+'%';tx.style.top=side?'26%':'12%';
+  el('mk-h').textContent=h;el('mk-h').style.fontSize=fs+'cqw';
+  el('mk-s').textContent=s;el('mk-s').style.fontSize=fs*0.52+'cqw';el('mk-s').style.display=s?'':'none';
+  mn.style.left=side?(selPos==='left'?'6%':'54%'):'22%';mn.style.width=side?'40%':'56%';
+  mn.style.top=side?'14%':(r>2.2?'50%':wide?'42%':'34%');mn.style.height=side?'72%':(r>2.2?'24%':wide?'36%':'44%');
+  ct.textContent=c;ct.style.display=c?'':'none';ct.style.fontSize=Math.max(fs*0.45,wide?6/r:2.6)+'cqw';
+  ct.style.left=(side?left+tw/2:50)+'%';ct.style.top=side?'76%':'88%';
+  var on=logoActive(),lay=el('mk-logo'),capTxt='文字和主視覺為示意，實際由 AI 決定。';
+  k.classList.toggle('has-logo',on);
+  if(!on)lay.style.display='none';
+  else{var i=placeLogo(k,lay,1080,1080/r);capTxt='Logo '+i.w+' × '+i.h+' px，距邊界 '+i.m+' px（以 1080 px 寬計算）\n'+capTxt;}
+  el('mock-cap').textContent=currentRatio()+'　'+capTxt;
+}
+function mockHit(){
+  var a=el('mk-logo').getBoundingClientRect();if(!a.width)return'';
+  var hit=['mk-h','mk-s','mk-cta'].some(function(id){var b=el(id).getBoundingClientRect();return b.width&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;});
+  return hit?'以常見版面估計，Logo 可能壓到文字，建議縮小或換角落。':'';
+}
+function layoutLogo(){
+  updateMock();
+  var im=el('result-img'),W=im.naturalWidth,H=im.naturalHeight,on=logoActive(),note='';
+  if(stage==='mock'){if(on)note=mockHit();}
+  else if(!on||!W)el('logo-layer').style.display='none';
+  else note=logoCheck(im,placeLogo(el('img-result'),el('logo-layer'),W,H).b);
+  el('logo-note').textContent=logo.data?[logo.warn,note].filter(Boolean).join(' '):'';
+}
+var adjT=0;
+function flashGuides(){
+  var r=el('img-result');r.classList.add('adjusting');clearTimeout(adjT);
+  adjT=setTimeout(function(){r.classList.remove('adjusting');},1500);
+}
+// 反白 Logo 改用深色底預覽
+function logoIsLight(img){
+  try{
+    var c=document.createElement('canvas');c.width=c.height=32;var x=c.getContext('2d');x.drawImage(img,0,0,32,32);
+    var d=x.getImageData(0,0,32,32).data,s=0,a=0;
+    for(var i=0;i<d.length;i+=4){s+=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])*d[i+3];a+=d[i+3];}
+    return a>0&&s/a>200;
+  }catch(e){return false;}
 }
 // 檢查 Logo 底下的畫面是否乾淨、對比是否足夠
 function logoCheck(im,b){
@@ -1371,7 +1468,7 @@ function logoCheck(im,b){
 }
 function onLogoChange(){
   logo.size=+el('logo-size').value;logo.margin=+el('logo-margin').value;logo.on=el('logo-on').checked;
-  paintLogoUI();layoutLogo();saveLogo();
+  paintLogoUI();layoutLogo();flashGuides();saveLogo();
 }
 function saveLogo(){
   try{
@@ -1389,7 +1486,6 @@ function paintLogoUI(){
   el('logo-on-row').style.display=has?'block':'none';
   el('logo-opts').style.display=has?'block':'none';
   el('logo-size').value=logo.size;el('logo-margin').value=logo.margin;el('logo-on').checked=logo.on;
-  el('logo-size-v').textContent=logo.size+'%';el('logo-margin-v').textContent=logo.margin+'%';
   document.querySelectorAll('#g-logo-pos .pill').forEach(function(p){p.classList.toggle('on',p.dataset.v===logo.pos);});
 }
 // SVG 補上明確尺寸，避免部分瀏覽器無法畫進畫布或變模糊；圖形內容不變
@@ -1416,7 +1512,7 @@ function takeLogo(f){
   r.onload=function(){
     var data=svg?normalizeSvg(r.result):r.result;
     if(!data){setStatus('這個 SVG 格式無法使用，請改用透明背景 PNG','error');return;}
-    setLogo({data:data,pos:logo.pos,size:logo.size,margin:logo.margin,on:true},function(ok){
+    setLogo({data:data,pos:logo.pos,auto:true,margin:logo.margin,on:true},function(ok){
       if(!ok){setStatus('無法讀取 Logo 檔案','error');return;}
       setStatus(saveLogo()?'Logo 已套用':'Logo 已套用；檔案較大，重新整理後需再上傳','success');
     });
@@ -1431,11 +1527,16 @@ function setLogo(v,done){
     if(!img.naturalWidth||!img.naturalHeight){if(done)done(false);return;}
     var num=function(x,lo,hi,d){x=Number(x);return isFinite(x)?Math.max(lo,Math.min(hi,x)):d;};
     logoImg=img;
-    logo={data:v.data,pos:LOGO_POS.indexOf(v.pos)>-1?v.pos:'top-left',size:num(v.size,8,50,24),margin:num(v.margin,2,15,6),on:v.on!==false,warn:logoOpaque(img)?'這個 Logo 沒有透明背景，會連底色一起疊上。':''};
+    logo={data:v.data,pos:LOGO_POS.indexOf(v.pos)>-1?v.pos:'top-left',size:v.auto?logoAutoSize(img):num(v.size,4,50,24),margin:num(v.margin,2,15,6),on:v.on!==false,warn:logoOpaque(img)?'這個 Logo 沒有透明背景，會連底色一起疊上。':''};
+    logo.light=logoIsLight(img);
     paintLogoUI();layoutLogo();bld();
     if(done)done(true);
   };
   img.src=v.data;
+}
+// 新上傳的 Logo 依長寬比決定大小，讓方形和橫式看起來份量相近（橫式約 24%，方形約 10%）
+function logoAutoSize(img){
+  return Math.max(6,Math.min(30,Math.round(Math.sqrt(108*img.naturalWidth/img.naturalHeight))));
 }
 function logoOpaque(img){
   try{
@@ -1463,8 +1564,7 @@ function logoZone(txt){
 
 function clearResult(){
   resultImg={shown:'',full:'',cropped:''};
-  el('img-result').classList.remove('show');el('img-placeholder').style.display='flex';
-  el('dl-btn').classList.remove('show');el('crop-btn').style.display='none';el('logo-layer').style.display='none';
+  setStage('mock');
 }
 function cropTo(src,target){
   return new Promise(function(ok){
@@ -1494,6 +1594,7 @@ function apiErrorText(status,msg){
   else tip='請求未成功';
   return tip+'（'+status+(msg?'：'+msg.slice(0,160):'')+'）';
 }
+var PREVIEW_MSG='目前是在預覽視窗中開啟，無法連線生圖。請改用工具網址，或下載檔案後用瀏覽器開啟';
 function setGenerating(on){el('gen-btn').textContent=on?'取消生成':'產生這張圖';}
 
 async function generate(){
@@ -1540,7 +1641,8 @@ async function generate(){
     setStatus('生成成功 ✓'+(cropped?'　已裁切為 '+plan.target:plan.keep<1?'　裁切失敗，顯示 '+plan.native+' 原圖':''),'success');
     saveToHistory(cropped||full,modelId);
   }catch(err){
-    setStatus(err.name==='AbortError'?'已取消（若 Google 已開始生成，仍可能計費）':'網路錯誤：'+err.message,err.name==='AbortError'?'':'error');
+    if(err.name==='DataCloneError'||/postMessage|could not be cloned/i.test(err.message||''))setStatus(PREVIEW_MSG+'（這次沒有送出，不會計費）','error');
+    else setStatus(err.name==='AbortError'?'已取消（若 Google 已開始生成，仍可能計費）':'網路錯誤：'+err.message,err.name==='AbortError'?'':'error');
   }finally{
     currentAbortController=null;setGenerating(false);
   }
@@ -1563,6 +1665,8 @@ function initGen(){
   setGenMode(mode||'api');
   document.querySelectorAll('#g-logo-pos .pill').forEach(function(p){p.addEventListener('click',function(){logo.pos=p.dataset.v;onLogoChange();bld();});});
   try{setLogo(JSON.parse(localStorage.getItem(LOGO_KEY)));}catch(e){}
+  var framed=true;try{framed=window.top!==window;}catch(e){}
+  if(framed)el('preview-note').textContent=PREVIEW_MSG+'。';
   var dz=el('free-drop');
   dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('over');});
   dz.addEventListener('dragleave',function(){dz.classList.remove('over');});
